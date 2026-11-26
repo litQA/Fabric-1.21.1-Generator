@@ -2,6 +2,19 @@
 
 Version format: `MAJOR.MINOR.PATCH.BUILD-TYPE`. The patch number is incremented once per session and the build number is incremented for every build; neither is ever reset.
 
+## 1.0.8.90-beta
+
+### New Content
+- Added the special entity (boat) element. It generates a boat entity that reuses the vanilla boat or raft model, a renderer with the uploaded entity texture, an item that places the boat with the vanilla placement rules, and a dispense behaviour. Boat and chest boat presets are supported; raft presets select the vanilla raft model through `Boat.Type.BAMBOO`.
+- The item tag `minecraft:boats` or `minecraft:chest_boats` is generated for the boat item.
+
+### Changes
+- `FEATURE-PARITY.md` now records full element parity with the Fabric 26.3 generator and documents the special entity implementation.
+- The migration report no longer lists boats as unsupported and instead records the limits of the vanilla boat model approach.
+
+### Fixes
+- None.
+
 ## 1.0.7.89-beta
 
 ### New Content

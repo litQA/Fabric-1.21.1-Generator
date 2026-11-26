@@ -46,7 +46,7 @@ public class ${JavaModName} implements ModInitializer {
 		<#if w.getGElementsOfType('feature')?size != 0>${JavaModName}Features.load();</#if>
 		<#if w.getGElementsOfType('dimension')?size != 0>${JavaModName}Dimensions.load();</#if>
 		<#if w.getGElementsOfType('itemextension')?size != 0>${JavaModName}ItemExtensions.load();</#if>
-		<#if w.getGElementsOfType('itemextension')?filter(e -> e.hasDispenseBehavior)?size != 0>${JavaModName}DispenseBehaviors.load();</#if>
+		<#if w.getGElementsOfType('itemextension')?filter(e -> e.hasDispenseBehavior)?size != 0 || w.getGElementsOfType('specialentity')?size != 0>${JavaModName}DispenseBehaviors.load();</#if>
 		<#if w.getGElementsOfType('biome')?filter(e -> e.hasVines() || e.hasFruits())?size != 0>${JavaModName}Biomes.load();</#if>
 		<#if w.getGElementsOfType('biome')?filter(e -> e.spawnBiome || e.spawnInCaves || e.spawnBiomeNether)?size != 0>${JavaModName}Biomes.init();</#if>
 		<#if types.attributes?has_content>${JavaModName}Attributes.load();</#if>

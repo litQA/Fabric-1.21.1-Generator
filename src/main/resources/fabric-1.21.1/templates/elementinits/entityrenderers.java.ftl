@@ -27,6 +27,8 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 				<#if entity.hasCustomProjectile()>
 		EntityRendererRegistry.register(${JavaModName}Entities.${entity.getModElement().getRegistryNameUpper()}_PROJECTILE, ThrownItemRenderer::new);
 				</#if>
+			<#elseif entity.getModElement().getTypeString() == "specialentity">
+		EntityRendererRegistry.register(${JavaModName}Entities.${entity.getModElement().getRegistryNameUpper()}, ${entity.getModElement().getName()}Renderer::new);
 			</#if>
 		</#list>
 	}

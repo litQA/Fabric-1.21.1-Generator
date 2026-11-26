@@ -30,6 +30,8 @@ public class ${JavaModName}Items {
 	public static final Item ${item.getModElement().getRegistryNameUpper()} = register("${item.getModElement().getRegistryName()}", ${item.getModElement().getName()}Item::new);
 	<#elseif item.getModElement().getTypeString() == "livingentity">
 	public static final Item ${item.getModElement().getRegistryNameUpper()}_SPAWN_EGG = register("${item.getModElement().getRegistryName()}_spawn_egg", () -> new SpawnEggItem(${JavaModName}Entities.${item.getModElement().getRegistryNameUpper()}, ${item.spawnEggBaseColor.getRGB()}, ${item.spawnEggDotColor.getRGB()}, new Item.Properties()));
+	<#elseif item.getModElement().getTypeString() == "specialentity">
+	public static final Item ${item.getModElement().getRegistryNameUpper()} = register("${item.getModElement().getRegistryName()}", ${item.getModElement().getName()}Item::new);
 	</#if>
 	</#list>
 

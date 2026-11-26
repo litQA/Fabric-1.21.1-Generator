@@ -105,7 +105,33 @@ public class ${JavaModName}DispenseBehaviors {
 		</#list>
 		<#list specialentities as entity>
 		DispenserBlock.registerBehavior(${JavaModName}Items.${entity.getModElement().getRegistryNameUpper()},
-				new BoatDispenseItemBehavior(${JavaModName}Entities.${entity.getModElement().getRegistryNameUpper()}));
+				new DefaultDispenseItemBehavior() {
+					@Override protected ItemStack execute(BlockSource source, ItemStack stack) {
+						Direction direction = source.state().getValue(DispenserBlock.FACING);
+						ServerLevel world = source.level();
+						Vec3 center = source.center();
+						double offset = 0.5625D + ${JavaModName}Entities.${entity.getModElement().getRegistryNameUpper()}.getWidth() / 2.0D;
+						double x = center.x() + direction.getStepX() * offset;
+						double y = center.y() + direction.getStepY() * 1.125D;
+						double z = center.z() + direction.getStepZ() * offset;
+						BlockPos pos = source.pos().relative(direction);
+						double yOffset;
+						if (world.getFluidState(pos).is(FluidTags.WATER)) {
+							yOffset = 1.0D;
+						} else if (world.getBlockState(pos).isAir() && world.getFluidState(pos.below()).is(FluidTags.WATER)) {
+							yOffset = 0.0D;
+						} else {
+							return new DefaultDispenseItemBehavior().dispense(source, stack);
+						}
+						${entity.getModElement().getName()}Entity boat = new ${entity.getModElement().getName()}Entity(
+								${JavaModName}Entities.${entity.getModElement().getRegistryNameUpper()}, world);
+						boat.setPos(x, y + yOffset, z);
+						boat.setYRot(direction.toYRot());
+						world.addFreshEntity(boat);
+						stack.shrink(1);
+						return stack;
+					}
+				});
 		</#list>
 	}
 }</@javacompress>

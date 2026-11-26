@@ -7,8 +7,8 @@ records the architecture decisions, the corrections applied after real-device te
 every feature that is knowingly not available yet.
 
 Some sections below are phase snapshots written while the feature batches were delivered. They are kept for
-traceability; the current element and feature coverage, including the key bind element and the natural mob
-spawning support, is recorded in `FEATURE-PARITY.md`.
+traceability; the current element and feature coverage, including the key bind and special entity elements and the
+natural mob spawning support, is recorded in `FEATURE-PARITY.md`.
 
 ## Architecture
 - Target: Minecraft 1.21.1, Fabric Loader 0.20.1, Fabric API 0.116.17, Java 21 bytecode (JDK 25 toolchain),
@@ -212,7 +212,7 @@ The following triggers are intentionally not generated and are marked as unsuppo
 - Fluid buckets do not render the contained fluid dynamically: without an explicit bucket texture the generated model falls back to the vanilla bucket icon, because Fabric has no equivalent of the NeoForge ``fluid_container`` model loader.
 - Custom armor models, glow layers, translucency and piglin neutral behaviour are not generated; armor always uses the vanilla humanoid model and the ``_layer_1`` / ``_layer_2`` armor textures.
 - Brewing recipes only support potion to potion mixes. 1.21.1 brewing is content based (``Holder<Potion>`` input plus an ingredient) and the builder rejects item inputs; brewing recipes that mix arbitrary items are emitted as a comment marker instead of being registered, because the vanilla brewing builder throws when a non potion item is used as the input.
-- Special entities (boats) are not generated: 1.21.1 fabric has no way to extend the ``Boat$Type`` enum (NeoForge uses its enum extension system), and a custom boat needs a matching enum type, a ``BoatItem`` variant and a boat renderer. Custom boat variants therefore cannot be delivered with the vanilla boat entity.
+- Special entities (boats) use the vanilla boat/raft model: the generated entity extends ``Boat`` (or ``ChestBoat`` for chest variants) and sets ``Boat.Type.BAMBOO`` for raft presets. New boat wood variants cannot be added because ``Boat.Type`` is a final enum in 1.21.1. The entity texture is copied to ``textures/boat/<registryname>`` or ``textures/chest_boat/<registryname>`` and rendered through a vanilla ``BoatRenderer``; the item texture comes from the standard item texture selector.
 - Shield tools (``toolType %= Shield``) block damage correctly, but the blocking pose is not the vanilla shield pose: the item is rendered as a regular 2D handheld item and the client plays the generic item use animation instead of the shield blocking animation. Vanilla shields use a ``builtin/entity`` model rendered by a special item renderer and a shield specific UV texture layout; reproducing that for arbitrary item textures requires a dedicated shield texture layout plus a client special renderer, which is not delivered. (Phase 1 + Phase 2)
 - The enchanting power block field adds the block to the ``minecraft:enchantment_power_provider`` block tag. The tag has no power value in 1.21.1, so every block in the tag counts as one level; values above one are not scaled and would need an ``EnchantmentMenu`` mixin.
 - Key binds use the standard vanilla category translation keys (``key.categories.*``). Category names other than the vanilla ones are emitted as ``key.categories.<name>`` and need a matching language entry in the workspace; no category translation key is generated for them.

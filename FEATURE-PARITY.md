@@ -15,11 +15,11 @@ Reference packs used for the audit:
 
 | Area | Fabric 1.21.1 | Fabric 26.3 | Status |
 | --- | --- | --- | --- |
-| Element definitions | 36 | 37 | Parity except `specialentity` (tier 3). `keybind` is added by this release. |
+| Element definitions | 37 | 37 | Full parity. `keybind` and `specialentity` are added by this release. |
 | Procedure templates | 562 | 484 files | No procedure block is missing. The 26.3 tree is smaller because shared support templates live once under `utils/`; this generator keeps the 1.21.1 layout with root level templates plus `utils/` duplicates. |
 | Trigger templates | 62 | 65 | Three triggers are documented as unsupported: `entity_grief`, `block_multiplace`, `village_siege`. |
-| Parsed templates | 758 | - | `CheckTemplates`: 0 failures. |
-| YAML definitions | 52 | - | `ValidateYaml`: 0 failures. |
+| Parsed templates | 762 | - | `CheckTemplates`: 0 failures. |
+| YAML definitions | 53 | - | `ValidateYaml`: 0 failures. |
 
 The definition files of an imported generator are not merged into the importing generator, so every element type
 that should appear in the workspace must be shipped locally. This is why the element definition list is the first
@@ -66,6 +66,25 @@ Blocks with `enchantPowerBonus > 0` are added to the `minecraft:enchantment_powe
 block definition. The value is treated as one level of enchanting power; values greater than one are not scaled
 because 1.21.1 has no per-block power value in the tag.
 
+### Special entities (`specialentity` element)
+
+Minecraft 1.21.1 cannot extend `Boat.Type`, so the element does not add a new boat variant. Instead it generates a
+concrete entity that extends `Boat` (or `ChestBoat` for chest variants) and reuses the vanilla boat or raft model:
+
+- `specialentity.java.ftl` extends `Boat` or `ChestBoat`, uses the vanilla entity constructors, sets
+  `Boat.Type.BAMBOO` for raft presets so the vanilla raft model is selected, returns the generated item from
+  `getDropItem()`, and exposes the optional tick and player-collision procedures.
+- `specialentity_renderer.java.ftl` wraps a vanilla `BoatRenderer` and overrides `getTextureLocation(Boat)` with
+  the uploaded entity texture. The entity texture is copied by MCreator to `textures/boat/<registryname>.png` or
+  `textures/chest_boat/<registryname>.png`, which is the path the renderer uses.
+- `specialentity_item.java.ftl` copies the vanilla `BoatItem` placement logic (POV hit result, entity collision
+  check, `noCollision` test, server-side spawn, game event and stack consumption) and spawns the generated entity.
+- The dispense behaviour is an inline `DefaultDispenseItemBehavior` mirroring the vanilla boat dispense behaviour,
+  because `BoatDispenseItemBehavior` can only spawn vanilla boats. The item tag is `minecraft:boats` for regular
+  and `minecraft:chest_boats` for chest variants.
+- Item textures are selected with the standard item texture selector, so the generated item model points at the
+  existing `textures/item` asset.
+
 ## Tier 2 - Mixin Or Additional Assets
 
 These items are feasible but need a mixin, an access widener entry or additional model and texture assets.
@@ -91,9 +110,6 @@ These items are feasible but need a mixin, an access widener entry or additional
 
 ## Tier 3 - High Risk Or Not Reproducible On 1.21.1
 
-- **Special entities (boats).** Minecraft 1.21.1 has no way to extend `Boat.Type` without an enum extension
-  system, and a custom boat also needs a matching `BoatItem`, renderer and model. This cannot be delivered with
-  the vanilla boat entity.
 - **Data driven item models and equipment assets.** The 1.21.2+ equipment asset system, the 1.21.4+ item model
   definitions and the 1.21.11 trim palettes are client resource formats that do not exist in 1.21.1. Their
   templates are version bound and are not ported.
@@ -122,9 +138,10 @@ newer data driven systems. They are not missing features:
 
 ## Verification
 
-- `CheckTemplates`: 758 templates parsed, 0 failures.
-- `ValidateYaml`: 52 YAML files loaded, 0 failures.
+- `CheckTemplates`: 762 templates parsed, 0 failures.
+- `ValidateYaml`: 53 YAML files loaded, 0 failures.
 - Test workspace: `gradle compileJava` succeeds with generated-shape fixture code for key binds (keyboard and
-  mouse), natural mob spawning with a biome tag selector, and a plant biome key selector.
+  mouse), natural mob spawning with a biome tag selector, a plant biome key selector, and a boat entity with a
+  renderer, item and dispense behaviour.
 - Resource level behaviour (models, textures, lang keys) is not covered by the fixture and still needs a real
   device test.

@@ -25,6 +25,10 @@ public class ${JavaModName}Entities {
 		register("projectile_${entity.getModElement().getRegistryName()}", EntityType.Builder.<${entity.getModElement().getName()}EntityProjectile>of(${entity.getModElement().getName()}EntityProjectile::new, MobCategory.MISC)
 			.clientTrackingRange(64).updateInterval(1).sized(0.5f, 0.5f));
 			</#if>
+		<#elseif entity.getModElement().getTypeString() == "specialentity">
+	public static final EntityType<${entity.getModElement().getName()}Entity> ${entity.getModElement().getRegistryNameUpper()} =
+		register("${entity.getModElement().getRegistryName()}", EntityType.Builder.<${entity.getModElement().getName()}Entity>of(${entity.getModElement().getName()}Entity::new, MobCategory.MISC)
+			.clientTrackingRange(10).updateInterval(3).sized(1.375f, 0.5625f).eyeHeight(0.5625f));
 		</#if>
 	</#list>
 
