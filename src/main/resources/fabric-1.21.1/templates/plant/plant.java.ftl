@@ -33,6 +33,17 @@
 <#include "../procedures.java.ftl">
 <#include "../triggers.java.ftl">
 <#include "../mcitems.ftl">
+<#assign biomeSelector = "includeByKey">
+<#assign resourceKey = "ResourceKey">
+<#if data.restrictionBiomes?has_content>
+	<#list w.filterBrokenReferences(data.restrictionBiomes) as restrictionBiome>
+		<#if restrictionBiome?contains("#")>
+			<#assign biomeSelector = "tag">
+			<#assign resourceKey = "TagKey">
+			<#break>
+		</#if>
+	</#list>
+</#if>
 
 package ${package}.block;
 
@@ -48,6 +59,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 
 import java.util.function.Predicate;
 
@@ -69,9 +81,9 @@ public class ${name}Block extends ${getPlantClass(data.plantType)}Block <#if int
 	<#if data.generateFeature>
 	public static final Predicate<BiomeSelectionContext> GENERATE_BIOMES =
 		<#if data.restrictionBiomes?has_content>
-		BiomeSelectors.byKeys(
+		BiomeSelectors.${biomeSelector}(
 			<#list w.filterBrokenReferences(data.restrictionBiomes) as restrictionBiome>
-			ResourceKey.create(Registries.BIOME, ResourceLocation.parse("${restrictionBiome?replace("#", "")}"))<#sep>,
+			${resourceKey}.create(Registries.BIOME, ResourceLocation.parse("${restrictionBiome?replace("#", "")}"))<#sep>,
 			</#list>
 		)
 		<#else>

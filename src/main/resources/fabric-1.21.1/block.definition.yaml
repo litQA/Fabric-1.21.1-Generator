@@ -610,6 +610,10 @@ tags:
       - "vanillaToolTier %= DIAMOND"
     entryprovider: getProvidedBlocks()
 
+  - tag: BLOCKS:minecraft:enchantment_power_provider
+    condition: "enchantPowerBonus > 0"
+    entryprovider: getProvidedBlocks()
+
   - tag: BLOCKS:minecraft:stairs
     condition: "blockBase %= Stairs"
   - tag: BLOCKS:minecraft:slabs

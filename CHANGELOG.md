@@ -2,6 +2,23 @@
 
 Version format: `MAJOR.MINOR.PATCH.BUILD-TYPE`. The patch number is incremented once per session and the build number is incremented for every build; neither is ever reset.
 
+## 1.0.7.89-beta
+
+### New Content
+- Added the key bind element: client key mappings with keyboard and mouse support, a client to server payload for press and release events, and generated procedure hooks for both actions. The mod initializers load the client and server key bind registries only when the workspace contains a key bind.
+- Added natural mob spawning for living entities. Custom mobs now register their spawn entry through `BiomeModifications.addSpawn` with the configured spawn group, spawn weight, group sizes, restriction biomes and spawning condition.
+- Added the `FEATURE-PARITY.md` report that compares this generator with the Fabric 26.3 generator and groups the remaining gaps into three implementation tiers.
+- The enchanting power block field now adds the block to the `minecraft:enchantment_power_provider` block tag.
+
+### Changes
+- Plant generation biome restrictions now accept biome tags as well as biome keys, matching the feature element.
+- Key binds in the changelog and the migration report are documented as the new element type, and the added limitations are recorded there.
+
+### Fixes
+- Fixed a compile failure for plants with restricted biomes: the plant template used `BiomeSelectors.byKeys`, which does not exist in the Fabric biome API, and now uses `includeByKey` or `tag`.
+- Fixed the enchanting power block field being silently ignored.
+- Fixed the plant biome selector not supporting biome tags.
+
 ## 1.0.6.88-beta
 
 ### Changes

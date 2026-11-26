@@ -31,11 +31,32 @@
 <#-- @formatter:off -->
 <#include "../mcitems.ftl">
 <#include "../procedures.java.ftl">
+<#assign biomeSelector = "includeByKey">
+<#assign resourceKey = "ResourceKey">
+<#if data.restrictionBiomes?has_content>
+	<#list w.filterBrokenReferences(data.restrictionBiomes) as restrictionBiome>
+		<#if restrictionBiome?contains("#")>
+			<#assign biomeSelector = "tag">
+			<#assign resourceKey = "TagKey">
+			<#break>
+		</#if>
+	</#list>
+</#if>
 
 package ${package}.entity;
 
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+
+import java.util.function.Predicate;
 
 <#assign extendsClass = "PathfinderMob">
 <#assign interfaces = []>
@@ -907,6 +928,15 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 	}
     </#if>
 
+	<#if data.spawnThisMob>
+	private static final Predicate<BiomeSelectionContext> GENERATE_BIOMES =
+		BiomeSelectors.<#if data.restrictionBiomes?has_content>${biomeSelector}(
+			<#list w.filterBrokenReferences(data.restrictionBiomes) as restrictionBiome>
+			${resourceKey}.create(Registries.BIOME, ResourceLocation.parse("${restrictionBiome?replace("#", "")}"))<#sep>,
+			</#list>
+		)<#else>all()</#if>;
+	</#if>
+
 	public static void init() {
 		<#if data.spawnThisMob>
 			<#if data.mobSpawningType.getUnmappedValue() == "creature">
@@ -985,6 +1015,13 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 								Monster.isDarkEnoughToSpawn(world, pos, random) &&
 								Mob.checkMobSpawnRules(entityType, world, reason, pos, random))
 					</#if>);
+			</#if>
+			<#-- Fabric API refuses to add spawns for MobCategory.MISC -->
+			<#if data.mobSpawningType.getUnmappedValue() != "misc">
+			BiomeModifications.addSpawn(GENERATE_BIOMES
+			<#if hasProcedure(data.spawningCondition)>
+			.and(context -> <@procedureOBJToConditionCode data.spawningCondition/>)
+			</#if>, ${data.mobSpawningType}, ${JavaModName}Entities.${REGISTRYNAME}, ${data.spawningProbability}, ${data.minNumberOfMobsPerGroup}, ${data.maxNumberOfMobsPerGroup});
 			</#if>
 		</#if>
 	}

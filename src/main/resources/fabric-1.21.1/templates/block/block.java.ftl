@@ -502,10 +502,6 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
 	}
 	</#if>
 
-	<#if data.enchantPowerBonus != 0>
-	<#-- Enchanting power is a data driven block tag in 1.21.1, see MIGRATION-REPORT.md -->
-	</#if>
-
 	<#if data.canProvidePower && data.emittedRedstonePower??>
 	@Override public boolean isSignalSource(BlockState state) {
 		return true;

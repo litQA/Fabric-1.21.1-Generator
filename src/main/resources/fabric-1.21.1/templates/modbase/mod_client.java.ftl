@@ -97,6 +97,7 @@ import net.minecraft.world.level.GrassColor;
 		</#if>
 		</#list>
 		<#if w.hasElementsOfType('gui')>${JavaModName}Screens.clientLoad();</#if>
+		<#if w.hasElementsOfType('keybind')>${JavaModName}KeyMappings.clientLoad();</#if>
 
 		</@javacompress>
 

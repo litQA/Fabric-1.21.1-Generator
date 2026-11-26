@@ -41,7 +41,7 @@ public class ${JavaModName} implements ModInitializer {
 		<#if w.getGElementsOfType('villagertrade')?size != 0>${JavaModName}Trades.registerTrades();</#if>
 		<#list w.getGElementsOfType('recipe')?filter(e -> e.recipeType == "Brewing") as recipe>
 		${recipe.getModElement().getName()}BrewingRecipe.load();
-		</#list>
+		</#list>
 		<#if w.hasElementsOfType('gui')>${JavaModName}Menus.load();</#if>
 		<#if w.getGElementsOfType('feature')?size != 0>${JavaModName}Features.load();</#if>
 		<#if w.getGElementsOfType('dimension')?size != 0>${JavaModName}Dimensions.load();</#if>
@@ -55,6 +55,7 @@ public class ${JavaModName} implements ModInitializer {
 		<#if w.hasElementsOfType('potioneffect')>${JavaModName}MobEffects.load();</#if>
 		<#if w.hasElementsOfType('potion')>${JavaModName}Potions.load();</#if>
 		<#if w.hasElementsOfType('command')>${JavaModName}Commands.load();</#if>
+		<#if w.hasElementsOfType('keybind')>${JavaModName}KeyMappingsServer.serverLoad();</#if>
 		</@javacompress>
 
 		tick();
