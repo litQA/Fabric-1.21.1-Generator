@@ -1,6 +1,22 @@
 # Changelog
 
-Version format: `MAJOR.MINOR.PATCH.BUILD-TYPE`. The patch number is incremented once per session and the build number is incremented for every build. Bumping the major or minor version resets the patch number to zero; the build number is never reset.
+Version format: `{mcreator_version}-MAJOR.MINOR.PATCH.REVISION[-TYPE]`. The patch number is incremented once per dialogue round and the revision is incremented for every changed source file.
+
+## 2026.3-1.1.2.97
+
+### New Content
+- Added support for the official MCreator 2026.3.48716 release while keeping the development-build version entry.
+
+### Changes
+- Updated Fabric API to 0.116.18+1.21.1 and the generated workspace Gradle wrapper to 9.9.2.
+- Updated the build and verification scripts to resolve MCreator 2026.3 and Gradle 9.9.2 from the workspace instead of fixed machine paths.
+- Updated the trigger classification, procedure coverage and migration report to the current implementation.
+
+### Fixes
+Fixed 2 bug(s).
+- The supported version list did not include the official 2026.3 build, so MCreator rejected the plugin.
+- The procedure coverage document reported the event cancellation and event result blocks as unsupported even though both templates were implemented.
+
 
 ## 1.1.1.94-beta
 

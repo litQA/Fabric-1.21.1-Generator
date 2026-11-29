@@ -1,2 +1,2 @@
-/* Fabric 1.21.1 limitation: event parameter mutation requires the NeoForge event bus; triggers are delivered with the trigger batch. See MIGRATION-REPORT.md. */
+/* Fabric 1.21.1 limitation: the Fabric event API cannot mutate an already-dispatched event parameter; this block is not supported. See MIGRATION-REPORT.md. */
 

@@ -5,7 +5,7 @@ plugins {
 group = 'net.mcreator.plugin'
 version = project.property('plugin_version')
 
-def mcreatorPath = project.findProperty('mcreator_path') ?: System.getenv('MCREATOR_PATH')
+def mcreatorPath = project.findProperty('mcreator_path') ?: System.getenv('MCREATOR_PATH') ?: '../apps/MCreator20263'
 if (mcreatorPath == null || mcreatorPath.toString().trim().isEmpty()) {
     throw new GradleException('mcreator_path is not set. Set it in gradle.properties, pass -Pmcreator_path=<path> or define MCREATOR_PATH.')
 }
@@ -28,6 +28,12 @@ repositories {
 
 dependencies {
     implementation fileTree(dir: mcreatorLib, include: ['*.jar'])
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 compileJava {
