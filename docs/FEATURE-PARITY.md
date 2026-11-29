@@ -152,7 +152,7 @@ newer data driven systems. They are not missing features:
 
 ## Verification
 
-- `CheckTemplates`: 762 templates parsed, 0 failures.
+- `CheckTemplates`: 764 templates parsed, 0 failures.
 - `ValidateYaml`: 53 YAML files loaded, 0 failures.
 - Test workspace: `gradle compileJava` succeeds with generated-shape fixture code for key binds (keyboard and
   mouse), natural mob spawning with a biome tag selector, a plant biome key selector, and a boat entity with a

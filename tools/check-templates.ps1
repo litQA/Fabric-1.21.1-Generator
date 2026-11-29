@@ -1,17 +1,22 @@
 # Parses every shipped template and loads every shipped YAML definition.
-# Layout: <repo>/plugin holds the plugin sources, <repo> holds MCreator and the localized caches.
+# Layout: <workspace>/plugin-branch-2026.3 holds the plugin; <workspace>/apps/MCreator20263 holds MCreator.
 
 $ErrorActionPreference = 'Stop'
 
 $pluginRoot = Split-Path -Parent $PSScriptRoot
 $repoRoot = Split-Path -Parent $pluginRoot
+$mcreatorRoot = if ($env:MCREATOR_HOME -and (Test-Path (Join-Path $env:MCREATOR_HOME 'jdk\bin\java.exe'))) {
+    $env:MCREATOR_HOME
+} else {
+    Join-Path $repoRoot 'apps\MCreator20263'
+}
 
-$java = Join-Path $repoRoot 'MCreatorEAP2026344621\jdk\bin\java.exe'
-$lib = Join-Path $repoRoot 'MCreatorEAP2026344621\lib'
+$java = Join-Path $mcreatorRoot 'jdk\bin\java.exe'
+$lib = Join-Path $mcreatorRoot 'lib'
 $generator = Join-Path $pluginRoot 'src\main\resources\fabric-1.21.1'
 
 if (-not (Test-Path $java)) {
-    throw "Bundled JDK not found: $java"
+    throw "Bundled JDK not found: $java. Set MCREATOR_HOME to the MCreator 2026.3 installation."
 }
 
 Write-Host 'Checking FreeMarker templates...'
