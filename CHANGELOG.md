@@ -2,6 +2,11 @@
 
 Version format: `MAJOR.MINOR.PATCH.BUILD-TYPE`. The patch number is incremented once per session and the build number is incremented for every build; neither is ever reset.
 
+## 1.0.8.91-beta
+
+### Fixes
+- Fixed a compile failure in workspaces that contain a special entity but no item extension with a dispense behaviour: the mod initializer called the generated `DispenseBehaviors` loader while the initializer class was only generated through the item extension definition. The dispense behaviour initializer is now a common template and is always generated.
+
 ## 1.0.8.90-beta
 
 ### New Content
