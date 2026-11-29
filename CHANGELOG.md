@@ -2,105 +2,102 @@
 
 Version format: `{mcreator_version}-MAJOR.MINOR.PATCH.REVISION[-TYPE]`. The patch number is incremented once per dialogue round and the revision is incremented for every changed source file.
 
+## 2026.3-1.1.3.101
+
+### Changes
+- The template checker rejects raw comparison operators in definition conditions.
+
+### Fixes
+Fixed 3 bug(s).
+- Generated workspaces failed to compile with `cannot find symbol` for the features loader because `common.features.yaml` was never loaded.
+- Generated workspaces failed to compile with `cannot find symbol` for the dispense behavior loader because `common.dispensebehaviors.yaml` was never loaded.
+- The enchantment power provider tag was not generated because the condition parser treated the raw `>` operator as a field name.
+
 ## 2026.3-1.1.2.97
 
 ### New Content
-- Added support for the official MCreator 2026.3.48716 release while keeping the development-build version entry.
+- Support for the official MCreator 2026.3.48716 release; the development-build version entry remains accepted.
 
 ### Changes
-- Updated Fabric API to 0.116.18+1.21.1 and the generated workspace Gradle wrapper to 9.9.2.
-- Updated the build and verification scripts to resolve MCreator 2026.3 and Gradle 9.9.2 from the workspace instead of fixed machine paths.
-- Updated the trigger classification, procedure coverage and migration report to the current implementation.
+- Fabric API 0.116.18+1.21.1 and Gradle 9.9.2 for the generated workspace.
+- Build and verification scripts resolve MCreator 2026.3 and Gradle 9.9.2 from the workspace instead of fixed machine paths.
+- Trigger classification, procedure coverage and migration report match the current implementation.
 
 ### Fixes
 Fixed 2 bug(s).
 - The supported version list did not include the official 2026.3 build, so MCreator rejected the plugin.
 - The procedure coverage document reported the event cancellation and event result blocks as unsupported even though both templates were implemented.
 
-
 ## 1.1.1.94-beta
 
 ### New Content
-- Blocks with an enchanting power bonus greater than one now provide the full configured power. The bonus is registered in a generated `XModEnchantmentPower` table and `EnchantmentMenuMixin` adds the extra levels while the enchanting table computes its costs.
+- Blocks with an enchanting power bonus greater than one provide the full configured power. The bonus is registered in a generated `XModEnchantmentPower` table and `EnchantmentMenuMixin` adds the extra levels while the enchanting table computes its costs.
 
 ### Fixes
-- Fixed plants with `generateFeature` never being placed in the world. The features initializer was only generated when the workspace contained a `feature` element; it is now a common template that is always generated, and the mod initializer always calls it, so plant features are registered through `BiomeModifications.addFeature`.
-- Fixed custom creatures never spawning naturally. The generated spawn placement predicate required a raw brightness above 8 even during chunk generation, when light data is not available yet. The predicate now honours `MobSpawnType.ignoresLightRequirements(reason)` before checking the brightness, matching the vanilla animal spawn rule.
+- Plants with `generateFeature` were never placed in the world because the features initializer was only generated when the workspace contained a `feature` element.
+- Custom creatures never spawned naturally because the spawn placement predicate required raw brightness above 8 during chunk generation, when light data is unavailable.
 
 ## 1.1.0.93-beta
 
-### Changes
-- Bumped the minor version to 1.1 as requested by the user.
-
 ### Fixes
-- Fixed special entity boat textures still rendering as the magenta and black missing texture. The generated `ResourceLocation` pointed at `textures/entity/boat/<registryname>` without the `.png` extension, but vanilla texture locations are complete file paths and the texture manager does not append an extension. The renderer now uses `textures/entity/boat/<registryname>.png` and `textures/entity/chest_boat/<registryname>.png`.
+- Special entity boat textures rendered as the magenta and black missing texture because the generated `ResourceLocation` omitted the `.png` extension.
 
 ## 1.0.8.92-beta
 
 ### Fixes
-- Fixed special entity boats ignoring the uploaded entity texture. The previous renderer wrapped the vanilla `BoatRenderer`, but that renderer keeps the hull texture in a map keyed by `Boat.Type` and reads it in `render`, so overriding `getTextureLocation` had no effect. The generated renderer now draws the vanilla `BoatModel`, `ChestBoatModel`, `RaftModel` or `ChestRaftModel` directly with the uploaded texture, including the vanilla hull transform, damage tilt, bubble angle and water patch.
-- Fixed the special entity texture path: MCreator copies the uploaded entity texture to `textures/entity/boat/<registryname>.png` or `textures/entity/chest_boat/<registryname>.png`, and the renderer now uses that path.
+- Special entity boats ignored the uploaded entity texture because the vanilla `BoatRenderer` keeps hull textures in a map keyed by `Boat.Type` and reads it in `render`, so overriding `getTextureLocation` had no effect.
+- Special entity texture paths omitted the `.png` extension expected at `textures/entity/boat/<registryname>.png` and `textures/entity/chest_boat/<registryname>.png`.
 
 ## 1.0.8.91-beta
 
 ### Fixes
-- Fixed a compile failure in workspaces that contain a special entity but no item extension with a dispense behaviour: the mod initializer called the generated `DispenseBehaviors` loader while the initializer class was only generated through the item extension definition. The dispense behaviour initializer is now a common template and is always generated.
+- Workspaces with a special entity but no item extension with a dispense behaviour failed to compile because the mod initializer called the generated `DispenseBehaviors` loader while the initializer class was only generated through the item extension definition.
 
 ## 1.0.8.90-beta
 
 ### New Content
-- Added the special entity (boat) element. It generates a boat entity that reuses the vanilla boat or raft model, a renderer with the uploaded entity texture, an item that places the boat with the vanilla placement rules, and a dispense behaviour. Boat and chest boat presets are supported; raft presets select the vanilla raft model through `Boat.Type.BAMBOO`.
+- Special entity (boat) element. It generates a boat entity that reuses the vanilla boat or raft model, a renderer with the uploaded entity texture, an item that places the boat with the vanilla placement rules, and a dispense behaviour. Boat and chest boat presets are supported; raft presets select the vanilla raft model through `Boat.Type.BAMBOO`.
 - The item tag `minecraft:boats` or `minecraft:chest_boats` is generated for the boat item.
 
 ### Changes
-- `FEATURE-PARITY.md` now records full element parity with the Fabric 26.3 generator and documents the special entity implementation.
-- The migration report no longer lists boats as unsupported and instead records the limits of the vanilla boat model approach.
-
-### Fixes
-- None.
+- `FEATURE-PARITY.md` records full element parity with the Fabric 26.3 generator and documents the special entity implementation.
+- The migration report no longer lists boats as unsupported and records the limits of the vanilla boat model approach.
 
 ## 1.0.7.89-beta
 
 ### New Content
-- Added the key bind element: client key mappings with keyboard and mouse support, a client to server payload for press and release events, and generated procedure hooks for both actions. The mod initializers load the client and server key bind registries only when the workspace contains a key bind.
-- Added natural mob spawning for living entities. Custom mobs now register their spawn entry through `BiomeModifications.addSpawn` with the configured spawn group, spawn weight, group sizes, restriction biomes and spawning condition.
-- Added the `FEATURE-PARITY.md` report that compares this generator with the Fabric 26.3 generator and groups the remaining gaps into three implementation tiers.
-- The enchanting power block field now adds the block to the `minecraft:enchantment_power_provider` block tag.
+- Key bind element: client key mappings with keyboard and mouse support, a client to server payload for press and release events, and generated procedure hooks for both actions. The mod initializers load the client and server key bind registries only when the workspace contains a key bind.
+- Natural mob spawning for living entities. Custom mobs register their spawn entry through `BiomeModifications.addSpawn` with the configured spawn group, spawn weight, group sizes, restriction biomes and spawning condition.
+- The `FEATURE-PARITY.md` report compares this generator with the Fabric 26.3 generator and groups the remaining gaps into three implementation tiers.
+- The enchanting power block field adds the block to the `minecraft:enchantment_power_provider` block tag.
 
 ### Changes
-- Plant generation biome restrictions now accept biome tags as well as biome keys, matching the feature element.
-- Key binds in the changelog and the migration report are documented as the new element type, and the added limitations are recorded there.
+- Plant generation biome restrictions accept biome tags as well as biome keys, matching the feature element.
+- Key binds are documented as the new element type, with the added limitations recorded in the migration report.
 
 ### Fixes
-- Fixed a compile failure for plants with restricted biomes: the plant template used `BiomeSelectors.byKeys`, which does not exist in the Fabric biome API, and now uses `includeByKey` or `tag`.
-- Fixed the enchanting power block field being silently ignored.
-- Fixed the plant biome selector not supporting biome tags.
+- Plants with restricted biomes failed to compile because the plant template used `BiomeSelectors.byKeys`, which does not exist in the Fabric biome API.
+- The enchanting power block field was silently ignored.
+- The plant biome selector did not support biome tags.
 
 ## 1.0.6.88-beta
 
 ### Changes
-- Documentation is desensitized: no changelog or migration report entry names a private local workspace, a machine path or a personal folder. Validation entries only refer to a test workspace.
-- The migration report now describes the portable Gradle wrapper and the repository layout without machine specific paths.
-- The delivery specification document uses placeholders (`<项目根目录>`, `<用户主目录>`) instead of machine specific absolute paths.
-
-### Fixes
-- None.
+- Changelog and migration report text contains no private local workspace, machine path or personal folder. Validation entries refer only to a test workspace.
+- The migration report describes the portable Gradle wrapper and the repository layout without machine-specific paths.
+- The delivery specification uses placeholders (`<project root>`, `<user home>`) instead of machine-specific absolute paths.
 
 ## 1.0.5.86-beta
 
 ### Changes
-- Generated workspaces now use the standard portable Gradle distribution URL (`https://services.gradle.org/distributions/gradle-9.8.0-bin.zip`) instead of a local absolute path. Offline development should pre-seed the Gradle wrapper cache instead of editing generated workspace files.
-- The repository Gradle cache contains a pre-seeded wrapper distribution for the standard URL, so wrapper based builds can run offline from this repository.
+- Generated workspaces use the standard portable Gradle distribution URL (`https://services.gradle.org/distributions/gradle-9.8.0-bin.zip`) instead of a local absolute path. Offline development should pre-seed the Gradle wrapper cache instead of editing generated workspace files.
+- The repository Gradle cache contains a pre-seeded wrapper distribution for the standard URL, so wrapper-based builds can run offline from this repository.
 
-### Fixes
-- None.
 ## 1.0.4.85-beta
 
 ### Changes
-- The generated workspace Gradle wrapper file now marks its hardcoded local distribution path as non-portable and documents how to restore the standard Gradle distribution URL. This only affects plugin development workspaces, not generated mod workspaces.
+- The generated workspace Gradle wrapper file marks its hardcoded local distribution path as non-portable and documents how to restore the standard Gradle distribution URL. This only affects plugin development workspaces, not generated mod workspaces.
 
-### Fixes
-- None.
 ## 1.0.3.84-beta
 
 ### New Content
@@ -109,22 +106,20 @@ Fixed 2 bug(s).
 ### Changes
 - The damage on crafting checkbox is hidden for tools, because Fabric 1.21.1 makes the crafting remainder component based and the damage variant is not implemented; the migration report documents the limitation.
 
-### Fixes
-- None.
 ## 1.0.2.83-beta
 
 ### Fixes
-- Variables classes now always generate `loadClient()`, so a workspace that only uses player scoped variables no longer fails to compile the client initializer. The sync payload is registered whenever world, map or player scopes exist, because player variables use the same sync message.
-- Custom particles are mapped without the loader accessor, so spawning a custom particle resolves to the particle type constant itself.
-- Tools no longer generate the crafting remainder overrides: 1.21.1 makes the crafting remainder component based and `getCraftingRemainingItem()` final, so "stay in grid when crafting" and "damage on crafting" are not generated and are documented as a limitation.
-- The template checker now also rejects loader accessor calls on particle types.
+- Variables classes did not always generate `loadClient()`, so a workspace that only used player scoped variables failed to compile the client initializer. The sync payload was registered only when world, map or player scopes existed, although player variables use the same sync message.
+- Custom particles were mapped through the loader accessor, so spawning a custom particle did not resolve to the particle type constant itself.
+- Tools generated crafting remainder overrides even though 1.21.1 makes the crafting remainder component based and `getCraftingRemainingItem()` final, so "stay in grid when crafting" and "damage on crafting" did not compile.
+- The template checker accepted loader accessor calls on particle types.
 
 ## 1.0.1-beta
 
 ### Fixes
-- Opening a GUI from a procedure, an item or a living entity now uses the vanilla single argument `openMenu(MenuProvider)` call. The loader specific two argument variant and the extra screen closing method were removed, because they failed to compile on Fabric.
-- GUI tick procedures now run from the server tick event and iterate the online players instead of using a loader specific player tick event.
-- A zero usage count on a tool no longer generates a loader specific component modification; the item is already created without a durability component and is therefore unbreakable.
+- Opening a GUI from a procedure, an item or a living entity used the loader-specific two-argument `openMenu(MenuProvider)` variant and an extra screen closing method, which failed to compile on Fabric.
+- GUI tick procedures used a loader-specific player tick event instead of the server tick event with online player iteration.
+- A zero usage count on a tool generated a loader-specific component modification even though the item was already created without a durability component and was therefore unbreakable.
 
 ## 1.0.0-beta
 
@@ -159,6 +154,3 @@ Fixed 2 bug(s).
 
 ### Changes
 - All NeoForge specific code was replaced with Fabric equivalents; the migration report lists architecture decisions, verified behaviour and known limitations.
-
-### Fixes
-- Initial release, no fixes yet.

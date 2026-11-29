@@ -70,6 +70,10 @@ base_templates:
     condition: hasVariables()
   - template: modbase/triggersupport.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/trigger/@JavaModNameTriggers.java"
+  - template: elementinits/features.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameFeatures.java"
+  - template: elementinits/dispensebehaviors.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameDispenseBehaviors.java"
   - template: mixin/BlockItemMixin.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/mixin/BlockItemMixin.java"
   - template: mixin/ResultSlotMixin.java.ftl

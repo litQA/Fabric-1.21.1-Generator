@@ -611,7 +611,7 @@ tags:
     entryprovider: getProvidedBlocks()
 
   - tag: BLOCKS:minecraft:enchantment_power_provider
-    condition: "enchantPowerBonus > 0"
+    condition: "enchantPowerBonus #> 0"
     entryprovider: getProvidedBlocks()
 
   - tag: BLOCKS:minecraft:stairs
