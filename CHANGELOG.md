@@ -39,6 +39,7 @@ Fixed 2 bug(s).
 
 ## 1.1.0.93-beta
 
+
 ### Fixes
 - Special entity boat textures rendered as the magenta and black missing texture because the generated `ResourceLocation` omitted the `.png` extension.
 
