@@ -29,8 +29,6 @@ Fixed 2 bug(s).
 
 ## 1.1.0.93-beta
 
-### Changes
-- Bumped the minor version to 1.1 as requested by the user.
 
 ### Fixes
 - Fixed special entity boat textures still rendering as the magenta and black missing texture. The generated `ResourceLocation` pointed at `textures/entity/boat/<registryname>` without the `.png` extension, but vanilla texture locations are complete file paths and the texture manager does not append an extension. The renderer now uses `textures/entity/boat/<registryname>.png` and `textures/entity/chest_boat/<registryname>.png`.
