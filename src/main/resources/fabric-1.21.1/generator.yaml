@@ -124,6 +124,10 @@ base_templates:
     name: "@SRCROOT/@BASEPACKAGEPATH/item/CraftingRemainderSetter.java"
   - template: mixin/ItemCraftingRemainderMixin.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/mixin/ItemCraftingRemainderMixin.java"
+  - template: modbase/enchantmentpower.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameEnchantmentPower.java"
+  - template: mixin/EnchantmentMenuMixin.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/mixin/EnchantmentMenuMixin.java"
   - template: modbase/mod_client.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/@JavaModNameClient.java"
   - template: modbase/fabric.mod.json.ftl

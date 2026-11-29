@@ -2,6 +2,15 @@
 
 Version format: `MAJOR.MINOR.PATCH.BUILD-TYPE`. The patch number is incremented once per session and the build number is incremented for every build. Bumping the major or minor version resets the patch number to zero; the build number is never reset.
 
+## 1.1.1.94-beta
+
+### New Content
+- Blocks with an enchanting power bonus greater than one now provide the full configured power. The bonus is registered in a generated `XModEnchantmentPower` table and `EnchantmentMenuMixin` adds the extra levels while the enchanting table computes its costs.
+
+### Fixes
+- Fixed plants with `generateFeature` never being placed in the world. The features initializer was only generated when the workspace contained a `feature` element; it is now a common template that is always generated, and the mod initializer always calls it, so plant features are registered through `BiomeModifications.addFeature`.
+- Fixed custom creatures never spawning naturally. The generated spawn placement predicate required a raw brightness above 8 even during chunk generation, when light data is not available yet. The predicate now honours `MobSpawnType.ignoresLightRequirements(reason)` before checking the brightness, matching the vanilla animal spawn rule.
+
 ## 1.1.0.93-beta
 
 ### Changes

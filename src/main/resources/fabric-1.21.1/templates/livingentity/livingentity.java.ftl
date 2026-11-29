@@ -952,7 +952,7 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 				<#else>
 					(entityType, world, reason, pos, random) ->
 							(world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) &&
-							world.getRawBrightness(pos, 0) > 8)
+							(net.minecraft.world.entity.MobSpawnType.ignoresLightRequirements(reason) || world.getRawBrightness(pos, 0) > 8))
 				</#if>);
 			<#elseif data.mobSpawningType.getUnmappedValue() == "ambient" || data.mobSpawningType.getUnmappedValue() == "misc">
 			SpawnPlacements.register(${JavaModName}Entities.${REGISTRYNAME},

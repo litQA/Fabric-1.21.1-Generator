@@ -44,6 +44,11 @@ public class ${JavaModName}Blocks {
 		<#if block.flammability != 0 && block.fireSpreadSpeed != 0>
 		FlammableBlockRegistry.getDefaultInstance().add(${JavaModName}Blocks.${block.getModElement().getRegistryNameUpper()}, ${block.flammability}, ${block.fireSpreadSpeed});
 		</#if>
+		<#if block.getModElement().getTypeString() == "block">
+		<#if block.enchantPowerBonus gt 1>
+		${JavaModName}EnchantmentPower.register(${JavaModName}Blocks.${block.getModElement().getRegistryNameUpper()}, ${block.enchantPowerBonus?int});
+		</#if>
+		</#if>
 		</#if>
 		</#list>
 		<#list w.getGElementsOfType('plant')?filter(e -> e.flammability != 0 && e.fireSpreadSpeed != 0) as plant>

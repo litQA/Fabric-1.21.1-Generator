@@ -18,8 +18,8 @@ Reference packs used for the audit:
 | Element definitions | 37 | 37 | Full parity. `keybind` and `specialentity` are added by this release. |
 | Procedure templates | 562 | 484 files | No procedure block is missing. The 26.3 tree is smaller because shared support templates live once under `utils/`; this generator keeps the 1.21.1 layout with root level templates plus `utils/` duplicates. |
 | Trigger templates | 62 | 65 | Three triggers are documented as unsupported: `entity_grief`, `block_multiplace`, `village_siege`. |
-| Parsed templates | 762 | - | `CheckTemplates`: 0 failures. |
-| YAML definitions | 53 | - | `ValidateYaml`: 0 failures. |
+| Parsed templates | 764 | - | `CheckTemplates`: 0 failures. |
+| YAML definitions | 55 | - | `ValidateYaml`: 0 failures. |
 
 The definition files of an imported generator are not merged into the importing generator, so every element type
 that should appear in the workspace must be shipped locally. This is why the element definition list is the first
@@ -54,17 +54,27 @@ the Fabric biome API refuses to add spawn entries for it.
 Previously only `SpawnPlacements.register(...)` was emitted, so custom mobs never entered biome spawn lists even
 though the workspace exposes spawn weight, group size and restriction biome fields.
 
+The generic creature spawn predicate also checks `MobSpawnType.ignoresLightRequirements(reason)` before testing
+the raw brightness, matching the vanilla animal spawn rule. Without this check a CREATURE mob could never pass
+the spawn placement test during chunk generation, because light data is not available yet at that stage.
+
 ### Plant biome restrictions
 
 `plant.java.ftl` emitted `BiomeSelectors.byKeys(...)`, which does not exist in the Fabric biome API. The template
 now uses `includeByKey(...)` for biome keys and `tag(...)` for biome tags, matching the feature template. This
 fixes a compile failure for plants that restrict their generation biomes.
 
+Feature initializers are now generated for every workspace through `common.features.yaml`. Previously the
+`elementinits/features.java.ftl` template was declared only by `feature.definition.yaml`, so a workspace that
+contained only a plant with `generateFeature` received the configured and placed feature JSON files but no
+`XModFeatures` class and no `BiomeModifications.addFeature` call. Such plants generated no world feature at all.
+
 ### Enchanting power
 
 Blocks with `enchantPowerBonus > 0` are added to the `minecraft:enchantment_power_provider` block tag by the
-block definition. The value is treated as one level of enchanting power; values greater than one are not scaled
-because 1.21.1 has no per-block power value in the tag.
+block definition. Values greater than one are registered in a generated `XModEnchantmentPower` table and the
+`EnchantmentMenuMixin` adds the extra power while the enchanting table computes its costs, so a block can provide
+more than one level of enchanting power.
 
 ### Special entities (`specialentity` element)
 

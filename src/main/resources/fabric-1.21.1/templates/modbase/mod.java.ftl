@@ -43,7 +43,7 @@ public class ${JavaModName} implements ModInitializer {
 		${recipe.getModElement().getName()}BrewingRecipe.load();
 		</#list>
 		<#if w.hasElementsOfType('gui')>${JavaModName}Menus.load();</#if>
-		<#if w.getGElementsOfType('feature')?size != 0>${JavaModName}Features.load();</#if>
+		${JavaModName}Features.load();
 		<#if w.getGElementsOfType('dimension')?size != 0>${JavaModName}Dimensions.load();</#if>
 		<#if w.getGElementsOfType('itemextension')?size != 0>${JavaModName}ItemExtensions.load();</#if>
 		<#if w.getGElementsOfType('itemextension')?filter(e -> e.hasDispenseBehavior)?size != 0 || w.getGElementsOfType('specialentity')?size != 0>${JavaModName}DispenseBehaviors.load();</#if>
