@@ -74,9 +74,13 @@ concrete entity that extends `Boat` (or `ChestBoat` for chest variants) and reus
 - `specialentity.java.ftl` extends `Boat` or `ChestBoat`, uses the vanilla entity constructors, sets
   `Boat.Type.BAMBOO` for raft presets so the vanilla raft model is selected, returns the generated item from
   `getDropItem()`, and exposes the optional tick and player-collision procedures.
-- `specialentity_renderer.java.ftl` wraps a vanilla `BoatRenderer` and overrides `getTextureLocation(Boat)` with
-  the uploaded entity texture. The entity texture is copied by MCreator to `textures/boat/<registryname>.png` or
-  `textures/chest_boat/<registryname>.png`, which is the path the renderer uses.
+- `specialentity_renderer.java.ftl` renders the vanilla `BoatModel`, `ChestBoatModel`, `RaftModel` or
+  `ChestRaftModel` directly with the uploaded entity texture, reproducing the vanilla hull transform, damage
+  tilt, bubble angle, water patch and `setupAnim` call. Wrapping `BoatRenderer` is not enough: it stores the
+  texture in a per variant map built from `Boat.Type` and `render` reads that map, so overriding
+  `getTextureLocation` never changes the hull texture. MCreator copies the uploaded texture to
+  `textures/entity/boat/<registryname>.png` or `textures/entity/chest_boat/<registryname>.png`, which is the
+  path the renderer uses.
 - `specialentity_item.java.ftl` copies the vanilla `BoatItem` placement logic (POV hit result, entity collision
   check, `noCollision` test, server-side spawn, game event and stack consumption) and spawns the generated entity.
 - The dispense behaviour is an inline `DefaultDispenseItemBehavior` mirroring the vanilla boat dispense behaviour,

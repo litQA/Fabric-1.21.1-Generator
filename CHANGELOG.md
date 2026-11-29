@@ -2,6 +2,12 @@
 
 Version format: `MAJOR.MINOR.PATCH.BUILD-TYPE`. The patch number is incremented once per session and the build number is incremented for every build; neither is ever reset.
 
+## 1.0.8.92-beta
+
+### Fixes
+- Fixed special entity boats ignoring the uploaded entity texture. The previous renderer wrapped the vanilla `BoatRenderer`, but that renderer keeps the hull texture in a map keyed by `Boat.Type` and reads it in `render`, so overriding `getTextureLocation` had no effect. The generated renderer now draws the vanilla `BoatModel`, `ChestBoatModel`, `RaftModel` or `ChestRaftModel` directly with the uploaded texture, including the vanilla hull transform, damage tilt, bubble angle and water patch.
+- Fixed the special entity texture path: MCreator copies the uploaded entity texture to `textures/entity/boat/<registryname>.png` or `textures/entity/chest_boat/<registryname>.png`, and the renderer now uses that path.
+
 ## 1.0.8.91-beta
 
 ### Fixes
