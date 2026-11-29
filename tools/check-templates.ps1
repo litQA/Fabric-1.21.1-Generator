@@ -32,6 +32,32 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 
+Write-Host 'Checking definition condition expressions...'
+# MCreator's template expression parser accepts !, #?=, #=, #>, #<, %= and ${...}
+# FreeMarker expressions. A raw comparison operator is evaluated as a field name.
+$conditionErrors = @()
+Get-ChildItem $generator -Recurse -File -Filter '*.yaml' | ForEach-Object {
+    $relative = $_.FullName.Substring($generator.Length + 1)
+    $lines = [System.IO.File]::ReadAllLines($_.FullName)
+    for ($i = 0; $i -lt $lines.Length; $i++) {
+        if ($lines[$i] -notmatch '^\s*-\s*condition:\s*(.+)$' -and $lines[$i] -notmatch '^\s*condition:\s*(.+)$') {
+            continue
+        }
+        $condition = $Matches[1].Trim().Trim('"').Trim("'")
+        if ($condition.StartsWith('${')) {
+            continue
+        }
+        if ($condition -match '(?<!#)[<>]|==|!=') {
+            $conditionErrors += "${relative}:$($i + 1) uses an invalid comparison operator in: $condition"
+        }
+    }
+}
+if ($conditionErrors.Count -ne 0) {
+    $conditionErrors | ForEach-Object { Write-Host "  FAIL $_" }
+    throw 'Definition condition expression check failed'
+}
+
+
 Write-Host 'Checking template include paths...'
 $includeErrors = @()
 Get-ChildItem (Join-Path $generator 'templates') -Recurse -File -Filter *.ftl | ForEach-Object {

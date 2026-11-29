@@ -19,7 +19,7 @@ Reference packs used for the audit:
 | Procedure templates | 562 | 484 files | No procedure block is missing. The 26.3 tree is smaller because shared support templates live once under `utils/`; this generator keeps the 1.21.1 layout with root level templates plus `utils/` duplicates. |
 | Trigger templates | 62 | 65 | Three triggers are documented as unsupported: `entity_grief`, `block_multiplace`, `village_siege`. |
 | Parsed templates | 764 | - | `CheckTemplates`: 0 failures. |
-| YAML definitions | 55 | - | `ValidateYaml`: 0 failures. |
+| YAML definitions | 53 | - | `ValidateYaml`: 0 failures. |
 
 The definition files of an imported generator are not merged into the importing generator, so every element type
 that should appear in the workspace must be shipped locally. This is why the element definition list is the first
