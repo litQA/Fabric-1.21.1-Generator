@@ -40,7 +40,7 @@ public class ${name}Renderer extends EntityRenderer<${name}Entity> {
 
 	public ${name}Renderer(EntityRendererProvider.Context context) {
 		super(context);
-		this.texture = ResourceLocation.parse("${modid}:textures/entity/<#if data.isBoatChestVariant()>chest_boat<#else>boat</#if>/${registryname}");
+		this.texture = ResourceLocation.parse("${modid}:textures/entity/<#if data.isBoatChestVariant()>chest_boat<#else>boat</#if>/${registryname}.png");
 		this.model = new <#if data.isBoatChestVariant()><#if data.isAnyRaft()>ChestRaftModel<#else>ChestBoatModel</#if><#else><#if data.isAnyRaft()>RaftModel<#else>BoatModel</#if></#if>(
 				context.bakeLayer(ModelLayers.<#if data.isBoatChestVariant()>createChestBoatModelName<#else>createBoatModelName</#if>(Boat.Type.<#if data.isAnyRaft()>BAMBOO<#else>OAK</#if>)));
 	}

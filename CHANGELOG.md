@@ -1,6 +1,14 @@
 # Changelog
 
-Version format: `MAJOR.MINOR.PATCH.BUILD-TYPE`. The patch number is incremented once per session and the build number is incremented for every build; neither is ever reset.
+Version format: `MAJOR.MINOR.PATCH.BUILD-TYPE`. The patch number is incremented once per session and the build number is incremented for every build. Bumping the major or minor version resets the patch number to zero; the build number is never reset.
+
+## 1.1.0.93-beta
+
+### Changes
+- Bumped the minor version to 1.1 as requested by the user.
+
+### Fixes
+- Fixed special entity boat textures still rendering as the magenta and black missing texture. The generated `ResourceLocation` pointed at `textures/entity/boat/<registryname>` without the `.png` extension, but vanilla texture locations are complete file paths and the texture manager does not append an extension. The renderer now uses `textures/entity/boat/<registryname>.png` and `textures/entity/chest_boat/<registryname>.png`.
 
 ## 1.0.8.92-beta
 
