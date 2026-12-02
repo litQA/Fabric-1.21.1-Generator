@@ -58,14 +58,14 @@ public class ${name}Menu extends AbstractContainerMenu implements ${JavaModName}
 		access = ContainerLevelAccess.create(inv.player.level(), new BlockPos(x, y, z));
 	}
 
-	public ${name}Menu(int id, Inventory inv, FriendlyByteBuf extraData) {
+		public ${name}Menu(int id, Inventory inv, FriendlyByteBuf extraData) {
 		this(id, inv, new SimpleContainer(${data.getMaxSlotID() + 1}), extraData);
 	}
 
 	public ${name}Menu(int id, Inventory inv, Container container, FriendlyByteBuf extraData) {
-		this(id, inv, container);
+		this(id, inv, resolveContainer(inv, container, extraData));
 		BlockPos pos = null;
-		if (extraData != null) {
+		if (extraData != null && extraData.readableBytes() >= 8) {
 			pos = extraData.readBlockPos();
 			this.x = pos.getX();
 			this.y = pos.getY();
@@ -85,6 +85,34 @@ public class ${name}Menu extends AbstractContainerMenu implements ${JavaModName}
 			}
 		</#if>
 	}
+
+	private static Container resolveContainer(Inventory inv, Container fallback, FriendlyByteBuf extraData) {
+		if (!(fallback instanceof SimpleContainer)) {
+			return fallback;
+		}
+		if (extraData != null && extraData.readableBytes() >= 8) {
+			int readerIndex = extraData.readerIndex();
+			BlockPos pos = extraData.readBlockPos();
+			if (extraData.readableBytes() == 1) {
+				// Bound to ItemStack (1.21.1 DataComponents.CONTAINER)
+				byte hand = extraData.readByte();
+				extraData.readerIndex(readerIndex);
+				ItemStack stack = hand == 0 ? inv.player.getMainHandItem() : inv.player.getOffhandItem();
+				SimpleContainer itemInv = new SimpleContainer(${data.getMaxSlotID() + 1});
+				net.minecraft.world.item.component.ItemContainerContents contents = stack.get(net.minecraft.core.component.DataComponents.CONTAINER);
+				if (contents != null) {
+					contents.copyInto(itemInv.getItems());
+				}
+				return itemInv;
+			}
+			extraData.readerIndex(readerIndex);
+			if (inv.player.level().getBlockEntity(pos) instanceof Container blockContainer) {
+				return blockContainer;
+			}
+		}
+		return fallback;
+	}
+
 
 	public ${name}Menu(int id, Inventory inv, Container container) {
 		super(${JavaModName}Menus.${REGISTRYNAME}, id);
@@ -292,13 +320,23 @@ public class ${name}Menu extends AbstractContainerMenu implements ${JavaModName}
 			return bl2;
 		}
 
-		@Override public void removed(Player playerIn) {
+				@Override public void removed(Player playerIn) {
 			super.removed(playerIn);
+
+			if (!this.world.isClientSide()) {
+				if (this.bound && this.boundItem != null && this.inventory instanceof SimpleContainer simpleInv) {
+					this.boundItem.set(net.minecraft.core.component.DataComponents.CONTAINER,
+							net.minecraft.world.item.component.ItemContainerContents.fromItems(simpleInv.getItems()));
+				} else if (this.inventory != null) {
+					this.inventory.setChanged();
+				}
+			}
 
 			<#if hasProcedure(data.onClosed)>
 				<@procedureOBJToCode data.onClosed/>
 			</#if>
 		}
+
 
 		<#if data.hasSlotEvents()>
 			private void slotChanged(int slotid, int ctype, int meta) {

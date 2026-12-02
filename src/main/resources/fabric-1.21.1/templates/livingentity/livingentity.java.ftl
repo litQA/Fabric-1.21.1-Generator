@@ -45,6 +45,7 @@
 
 package ${package}.entity;
 
+import net.minecraft.world.damagesource.DamageTypes;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -376,7 +377,7 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 		</#if>
 		<#if data.immuneToPotions>
 			if (damagesource.getDirectEntity() instanceof ThrownPotion || damagesource.getDirectEntity() instanceof AreaEffectCloud
-					|| damagesource.typeHolder().is(NeoForgeMod.POISON_DAMAGE))
+					|| damagesource.is(DamageTypes.MAGIC))
 				return false;
 		</#if>
 		<#if data.immuneToFallDamage>
@@ -710,6 +711,16 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 		<#if hasProcedure(data.boundingBoxScale)>
 			this.refreshDimensions();
 		</#if>
+		<#if data.breatheUnderwater?? && (hasProcedure(data.breatheUnderwater) || data.breatheUnderwater.getFixedValue())>
+		double x = this.getX();
+		double y = this.getY();
+		double z = this.getZ();
+		Level world = this.level();
+		Entity entity = this;
+		if (<@procedureOBJToConditionCode data.breatheUnderwater/>) {
+			this.setAirSupply(this.getMaxAirSupply());
+		}
+	</#if>
 	}
     </#if>
 
@@ -780,16 +791,7 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 	}
 	</#if>
 
-	<#if data.breatheUnderwater?? && (hasProcedure(data.breatheUnderwater) || data.breatheUnderwater.getFixedValue())>
-	@Override public boolean canDrownInFluidType(FluidType type) {
-		double x = this.getX();
-		double y = this.getY();
-		double z = this.getZ();
-		Level world = this.level();
-		Entity entity = this;
-		return <@procedureOBJToConditionCode data.breatheUnderwater false true/>;
-	}
-	</#if>
+	
 
 	<#if data.pushedByFluids?? && (hasProcedure(data.pushedByFluids) || !data.pushedByFluids.getFixedValue())>
 	@Override public boolean isPushedByFluid() {
@@ -1053,7 +1055,8 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 		</#if>
 
 		<#if data.waterMob>
-		builder = builder.add(NeoForgeMod.SWIM_SPEED, ${data.movementSpeed});
+		builder = builder.add(Attributes.WATER_MOVEMENT_EFFICIENCY, ${data.movementSpeed});
+
 		</#if>
 
 		<#if data.aiBase == "Zombie">
