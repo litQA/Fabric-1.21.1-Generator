@@ -712,6 +712,7 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 			this.refreshDimensions();
 		</#if>
 		<#if data.breatheUnderwater?? && (hasProcedure(data.breatheUnderwater) || data.breatheUnderwater.getFixedValue())>
+        {
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
@@ -720,6 +721,7 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 		if (<@procedureOBJToConditionCode data.breatheUnderwater/>) {
 			this.setAirSupply(this.getMaxAirSupply());
 		}
+        }
 	</#if>
 	}
     </#if>
