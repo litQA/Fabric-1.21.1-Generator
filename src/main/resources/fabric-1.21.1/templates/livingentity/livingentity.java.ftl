@@ -696,7 +696,7 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 	}
 	</#if>
 
-	<#if hasProcedure(data.onMobTickUpdate) || hasProcedure(data.boundingBoxScale)>
+	<#if hasProcedure(data.onMobTickUpdate) || hasProcedure(data.boundingBoxScale)||(data.breatheUnderwater?? && (hasProcedure(data.breatheUnderwater) || data.breatheUnderwater.getFixedValue()))>
 	@Override public void baseTick() {
 		super.baseTick();
 		<#if hasProcedure(data.onMobTickUpdate)>
