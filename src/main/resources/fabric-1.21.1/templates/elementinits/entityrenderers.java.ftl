@@ -18,7 +18,7 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 	public static void clientLoad() {
 		<#assign registeredModels = []>
 		<#list entities as entity>
-			<#if entity.getModElement().getTypeString() == "livingentity" && entity.isCustomModel() && !registeredModels?seq_contains(entity.entityModel)>
+			<#if (entity.getModElement().getTypeString() == "livingentity" || entity.getModElement().getTypeString() == "projectile") && entity.isCustomModel() && !registeredModels?seq_contains(entity.entityModel)>
 				<#assign registeredModels = registeredModels + [entity.entityModel]>
 		EntityModelLayerRegistry.registerModelLayer(${package}.client.model.${entity.entityModel}.LAYER_LOCATION, ${package}.client.model.${entity.entityModel}::createBodyLayer);
 			</#if>

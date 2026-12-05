@@ -2,6 +2,12 @@
 
 Version format: `{mcreator_version}-MAJOR.MINOR.PATCH.REVISION[-TYPE]`. The patch number is incremented once per dialogue round and the revision is incremented for every changed source file.
 
+## 2026.3-1.1.9.130-beta
+
+### Fixes
+Fixed 1 bug(s).
+- Custom projectile model layers were registered only after the renderer tried to bake them, leaving the client on a black screen during resource reload.
+
 ## 2026.3-1.1.8.129-beta
 
 ### Fixes
