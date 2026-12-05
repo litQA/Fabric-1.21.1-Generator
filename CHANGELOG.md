@@ -2,6 +2,15 @@
 
 Version format: `{mcreator_version}-MAJOR.MINOR.PATCH.REVISION[-TYPE]`. The patch number is incremented once per dialogue round and the revision is incremented for every changed source file.
 
+## 2026.3-1.1.7.127-beta
+
+### Changes
+- The Gradle wrapper distribution URL returned to `https://services.gradle.org/distributions/gradle-9.9.2-bin.zip`.
+
+### Fixes
+Fixed 1 bug(s).
+- Workspace conversion could stop before the network profile script was copied, because FreeMarker interpreted Gradle string interpolation in that file as template syntax.
+
 ## 2026.3-1.1.6.124-beta
 
 ### Changes

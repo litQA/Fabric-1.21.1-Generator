@@ -16,7 +16,7 @@ This report records the current architecture, the release alignment and the know
 - Workspace: Java 25, Gradle 9.9.2.
 - Plugin project: Java 25, Gradle 9.9.2.
 - Outputted mod: Java 21 bytecode.
-- Plugin version: `2026.3-1.1.6.124-beta`.
+- Plugin version: `2026.3-1.1.7.127-beta`.
 
 MCreator matches plugin support by exact `versionlong` value or by the non-snapshot `majorlong`
 value. The official 2026.3 build therefore needs the explicit `202600348716` entry; the previous
@@ -86,7 +86,7 @@ EAP value alone is not compatible.
 - The Gradle wrapper resolves 9.9.2 and carries the pinned distribution checksum, 30-second timeout
   and three retry settings.
 - Maven dependency resolution succeeds for the `cn` and `ru` repository groups.
-- `plugin.json` and `gradle.properties` both report `2026.3-1.1.6.124-beta`, and the build validates
+- `plugin.json` and `gradle.properties` both report `2026.3-1.1.7.127-beta`, and the build validates
   that the packaged `plugin.json` version matches `plugin_version`.
 
 ## Known Limitations

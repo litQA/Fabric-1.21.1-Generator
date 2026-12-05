@@ -12,7 +12,7 @@ def requestedProfile = providers.gradleProperty('networkProfile')
         .toLowerCase()
 
 if (!(requestedProfile in ['auto', 'official', 'cn', 'ru'])) {
-    throw new GradleException("Unknown network profile '${requestedProfile}'. Use auto, official, cn or ru.")
+    throw new GradleException("Unknown network profile '${'$'}{requestedProfile}'. Use auto, official, cn or ru.")
 }
 
 def cacheFile = new File(gradle.gradleUserHomeDir, 'caches/mcreator-network/profile.properties')
@@ -129,7 +129,7 @@ if (requestedProfile == 'auto' && resolvedByProbe && !loadedFromCache) {
 }
 
 gradle.ext.networkProfile = profile
-println("[network] profile=${profile}" + (loadedFromCache ? ' (cached)' : (requestedProfile == 'auto' ? ' (probed)' : ' (forced)')))
+println("[network] profile=${'$'}{profile}" + (loadedFromCache ? ' (cached)' : (requestedProfile == 'auto' ? ' (probed)' : ' (forced)')))
 
 if (profile == 'cn') {
     gradle.beforeProject { project ->
