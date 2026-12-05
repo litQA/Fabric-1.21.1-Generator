@@ -16,7 +16,7 @@ This report records the current architecture, the release alignment and the know
 - Workspace: Java 25, Gradle 9.9.2.
 - Plugin project: Java 25, Gradle 9.9.2.
 - Outputted mod: Java 21 bytecode.
-- Plugin version: `2026.3-1.1.4.111-beta`.
+- Plugin version: `2026.3-1.1.5.113-beta`.
 
 MCreator matches plugin support by exact `versionlong` value or by the non-snapshot `majorlong`
 value. The official 2026.3 build therefore needs the explicit `202600348716` entry; the previous
@@ -64,11 +64,11 @@ EAP value alone is not compatible.
 - Include resolution, loader API, stray character, menu call, particle accessor and workspace wrapper
   portability checks pass.
 - `buildPlugin` completed with Gradle 9.9.2 and produced an 870-entry archive whose `plugin.json`
-  version is `2026.3-1.1.4.111-beta`.
+  version is `2026.3-1.1.5.113-beta`.
 - The archive was built successfully. Installation and QA archiving are performed by the delivery step.
-- A regenerated `workspace/test-cp-lite` contains `CpLibModFeatures.java` and
-  `CpLibModDispenseBehaviors.java`; `compileJava` passes with Gradle 9.9.2 and Java 21 release
-  targeting, confirming the initializer fix and the Fabric API 0.116.18 dependency.
+- `workspace/test-cp` contains `CpLibModFeatures.java` and `CpLibModDispenseBehaviors.java`;
+  `compileJava` passes with Gradle 9.9.2 and Java 21 release targeting, confirming the initializer
+  fix, the Fabric API 0.116.18 dependency and the GUI button action fix.
 
 ## Known Limitations
 

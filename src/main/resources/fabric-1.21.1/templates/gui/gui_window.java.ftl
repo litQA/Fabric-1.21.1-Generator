@@ -376,7 +376,6 @@ e -> {
 		int y = ${name}Screen.this.y;
 		if (<@procedureOBJToConditionCode component.displayCondition/>) {
 			ClientPlayNetworking.send(new ${name}ButtonMessage(${btid}, x, y, z));
-			${name}ButtonMessage.handleButtonAction(entity, ${btid}, x, y, z);
 		}
 	</#if>
 }

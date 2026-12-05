@@ -23,6 +23,8 @@
 
 package ${package}.network;
 
+import ${package}.world.inventory.${name}Menu;
+
 public record ${name}ButtonMessage(int buttonID, int x, int y, int z) implements CustomPacketPayload {
 
 	public static final Type<${name}ButtonMessage> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(${JavaModName}.MODID, "${registryname}_buttons"));
@@ -47,6 +49,15 @@ public record ${name}ButtonMessage(int buttonID, int x, int y, int z) implements
 
 	public static void handleButtonAction(Player entity, int buttonID, int x, int y, int z) {
 		Level world = entity.level();
+
+		// Use the coordinates of the open menu instead of the client-supplied values.
+		// The client cannot know the block position for menus created by a plain MenuType.
+		if (!(entity.containerMenu instanceof ${name}Menu menu))
+			return;
+
+		x = menu.x;
+		y = menu.y;
+		z = menu.z;
 
 		// security measure to prevent arbitrary chunk generation
 		if (!world.getChunkSource().hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z)))

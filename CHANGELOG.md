@@ -2,6 +2,12 @@
 
 Version format: `{mcreator_version}-MAJOR.MINOR.PATCH.REVISION[-TYPE]`. The patch number is incremented once per dialogue round and the revision is incremented for every changed source file.
 
+## 2026.3-1.1.5.113-beta
+
+### Fixes
+Fixed 1 bug(s).
+- GUI button procedures ran locally on the client and received the player position instead of the open menu's block position, so block-bound GUIs played the click sound without consuming inputs or producing outputs.
+
 ## 2026.3-1.1.4.111-beta
 
 ### Fixes
