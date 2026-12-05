@@ -35,19 +35,20 @@ public class ${JavaModName}Variables {
 
 	private static final java.util.Map<java.util.UUID, PlayerVariables> PLAYER_CACHE = new java.util.concurrent.ConcurrentHashMap<>();
 
-	public static PlayerVariables playerVars(net.minecraft.world.entity.Entity entity) {
+		public static PlayerVariables playerVars(net.minecraft.world.entity.Entity entity) {
 		if (!(entity instanceof net.minecraft.world.entity.player.Player player))
 			return new PlayerVariables();
 		java.util.UUID id = player.getUUID();
-		if (player.level() instanceof ServerLevel) {
-			CompoundTag tag = player.getAttachedOrCreate(PLAYER_VARIABLES, CompoundTag::new);
+		return PLAYER_CACHE.computeIfAbsent(id, key -> {
 			PlayerVariables vars = new PlayerVariables();
-			vars.deserializeNBT(player.registryAccess(), tag);
-			PLAYER_CACHE.put(id, vars);
+			if (player.level() instanceof ServerLevel) {
+				CompoundTag tag = player.getAttachedOrCreate(PLAYER_VARIABLES, CompoundTag::new);
+				vars.deserializeNBT(player.registryAccess(), tag);
+			}
 			return vars;
-		}
-		return PLAYER_CACHE.computeIfAbsent(id, key -> new PlayerVariables());
+		});
 	}
+
 
 	public static void markPlayerDirty(net.minecraft.world.entity.Entity entity) {
 		if (entity instanceof net.minecraft.world.entity.player.Player player) {
