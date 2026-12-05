@@ -2,6 +2,13 @@
 
 Version format: `{mcreator_version}-MAJOR.MINOR.PATCH.REVISION[-TYPE]`. The patch number is incremented once per dialogue round and the revision is incremented for every changed source file.
 
+## 2026.3-1.1.8.129-beta
+
+### Fixes
+Fixed 2 bug(s).
+- Custom projectiles generated a `.get()` call on a Fabric `EntityType` constant.
+- Custom potion brewing recipes passed `Potion` values where Fabric expects `RegistryEntry<Potion>`.
+
 ## 2026.3-1.1.7.127-beta
 
 ### Changes
