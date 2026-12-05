@@ -2,6 +2,15 @@
 
 Version format: `{mcreator_version}-MAJOR.MINOR.PATCH.REVISION[-TYPE]`. The patch number is incremented once per dialogue round and the revision is incremented for every changed source file.
 
+## 2026.3-1.1.6.124-beta
+
+### Changes
+- Automatic network profile selection now keeps public Maven, Fabric and Gradle endpoints as the default and switches to China or Russia mirrors only after the public endpoints time out.
+- Generated workspaces now receive the same repository configuration, including the BMCLAPI Loom mirrors for Minecraft libraries and assets when the China profile is active.
+- The selected network profile is cached for 30 minutes and can be overridden with `-PnetworkProfile=official|cn|ru` or `MCREATOR_NETWORK_PROFILE`.
+- The plugin build now verifies the Gradle 9.9.2 archive with SHA-256 and falls back across public and China distribution mirrors.
+- The Gradle wrapper now pins the distribution checksum and uses a longer timeout with three retries.
+
 ## 2026.3-1.1.5.113-beta
 
 ### Fixes

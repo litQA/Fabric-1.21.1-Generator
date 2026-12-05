@@ -8,3 +8,5 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+
+apply from: new File(settingsDir, 'gradle/network-profile-settings.gradle')

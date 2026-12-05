@@ -27,7 +27,7 @@ place to look for missing features, not the inherited template tree.
 
 ## Tier 1 - Portable With Native APIs (Delivered)
 
-These items do not need a mixin or an access widener and were implemented and compiled with the test workspace.
+These items do not need a mixin or an access widener and use native Fabric 1.21.1 APIs.
 
 ### Key bindings (`keybind` element)
 
@@ -152,10 +152,9 @@ newer data driven systems. They are not missing features:
 
 ## Verification
 
-- `CheckTemplates`: 764 templates parsed, 0 failures.
-- `ValidateYaml`: 53 YAML files loaded, 0 failures.
-- Test workspace: `gradle compileJava` succeeds with generated-shape fixture code for key binds (keyboard and
-  mouse), natural mob spawning with a biome tag selector, a plant biome key selector, and a boat entity with a
-  renderer, item and dispense behaviour.
-- Resource level behaviour (models, textures, lang keys) is not covered by the fixture and still needs a real
-  device test.
+- `tools/check-templates.ps1`: 765 templates parsed, 0 failures.
+- YAML validation: 54 definitions loaded, 0 failures.
+- Static checks cover template includes, loader-only APIs, menu calls, particle accessors and generated
+  workspace wrapper portability.
+- Generated workspaces target Java 21 and Fabric API 0.116.18. Resource-level behaviour such as models,
+  textures and language keys still requires client-side testing.

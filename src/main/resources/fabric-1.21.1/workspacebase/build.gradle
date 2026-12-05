@@ -2,6 +2,8 @@ plugins {
     id 'fabric-loom' version '1.15.5'
 }
 
+apply from: 'gradle/network-profile.gradle'
+
 base.archivesName = "modid"
 version = '1.0'
 group = 'com.yourname.modid'

@@ -22,9 +22,7 @@ if (pluginJsonVersion != project.property('plugin_version').toString()) {
     throw new GradleException("plugin.json version (${pluginJsonVersion}) does not match plugin_version (${project.property('plugin_version')}).")
 }
 
-repositories {
-    mavenCentral()
-}
+apply from: 'gradle/network-profile.gradle'
 
 dependencies {
     implementation fileTree(dir: mcreatorLib, include: ['*.jar'])

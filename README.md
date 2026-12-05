@@ -31,9 +31,32 @@ pwsh tools/build-verification.ps1
 # Package the plugin into build/generator-fabric-1.21.1.zip
 pwsh tools/build-plugin.ps1
 
+# Package with an explicit network profile
+pwsh tools/build-plugin.ps1 -NetworkProfile cn
+
 # Copy the archive into MCreator and the QA plugin archive
 pwsh tools/install-plugin.ps1
 ```
+
+## Network Profiles
+
+The plugin project and generated workspaces resolve dependencies through a network profile. The
+public Maven Central, Fabric Maven and Gradle Plugin Portal endpoints are always tried first. If the
+public endpoint does not answer within two seconds, the build selects the fastest reachable mirror
+group and caches that choice for 30 minutes.
+
+| Profile | Repositories |
+| --- | --- |
+| `official` | Public Fabric Maven, Maven Central and Gradle Plugin Portal only |
+| `cn` | Aliyun, Tencent and Huawei Maven Central mirrors; Aliyun Gradle plugin mirror; BMCLAPI Loom libraries and assets; public endpoints as fallback |
+| `ru` | GitVerse Maven Central mirror; public Fabric Maven and Gradle Plugin Portal fallback |
+| `auto` | Probes public endpoints, then selects `official`, `cn` or `ru` |
+
+Override the automatic selection with `-PnetworkProfile=official|cn|ru`, the
+`MCREATOR_NETWORK_PROFILE` environment variable, or `tools/build-plugin.ps1 -NetworkProfile`.
+The plugin build verifies the Gradle 9.9.2 distribution against its SHA-256 checksum and tries the
+public, Tencent, Huawei and Aliyun distribution mirrors before falling back to the wrapper. The
+generated workspace wrapper pins the same checksum and uses three download retries.
 
 ## DSH Empowers Accelerated Plugin Development
 

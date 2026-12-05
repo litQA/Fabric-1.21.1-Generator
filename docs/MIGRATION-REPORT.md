@@ -16,7 +16,7 @@ This report records the current architecture, the release alignment and the know
 - Workspace: Java 25, Gradle 9.9.2.
 - Plugin project: Java 25, Gradle 9.9.2.
 - Outputted mod: Java 21 bytecode.
-- Plugin version: `2026.3-1.1.5.113-beta`.
+- Plugin version: `2026.3-1.1.6.124-beta`.
 
 MCreator matches plugin support by exact `versionlong` value or by the non-snapshot `majorlong`
 value. The official 2026.3 build therefore needs the explicit `202600348716` entry; the previous
@@ -33,9 +33,27 @@ EAP value alone is not compatible.
   `DeferredRegister`, `@Mod`, `@EventBusSubscriber` or `net.neoforged` type.
 - Block entity inventories use `RandomizableContainerBlockEntity` and `WorldlyContainer`. Energy,
   fluid tanks and item handler capabilities have no Fabric counterpart and remain explicit stubs.
-- The workspacebase wrapper points at the public Gradle 9.9.2 distribution, so generated
-  workspaces are portable. Build scripts use the local MCreator JDK and the reference Gradle
-  distribution without embedding machine-specific absolute paths.
+- The workspacebase wrapper points at the public Gradle 9.9.2 distribution with a pinned SHA-256
+  checksum, so generated workspaces are portable. Build scripts use the local MCreator JDK and the
+  reference Gradle distribution without embedding machine-specific absolute paths.
+
+## Network Profiles
+
+- `gradle/network-profile-settings.gradle` probes public Maven Central, Fabric Maven and the Gradle
+  distribution service with two-second timeouts. When all succeed, the `official` profile is used and
+  no mirror is contacted.
+- When the public endpoint fails, the script probes the China and Russia candidates, chooses the
+  fastest reachable mirror, and caches the result for 30 minutes in the Gradle user home.
+- The `cn` profile adds Aliyun, Tencent and Huawei Maven Central mirrors and the Aliyun Gradle plugin
+  mirror. It also sets the BMCLAPI `loom_libraries_base`, `loom_resources_base` and
+  `loom_version_manifests` properties. The `ru` profile adds the GitVerse Maven Central mirror.
+- The official Fabric Maven repository remains in every profile because there is no trusted
+  third-party Fabric mirror. Official Maven Central and the Gradle Plugin Portal remain as the last
+  fallback after each mirror list.
+- `tools/build-plugin.ps1` accepts `-NetworkProfile auto|official|cn|ru`; the same value is passed to
+  Gradle and can also be supplied through `MCREATOR_NETWORK_PROFILE` or `-PnetworkProfile`.
+- Generated workspaces use the same scripts because `workspacebase/settings.gradle` and
+  `workspacebase/build.gradle` apply the network profile files copied with the workspace base.
 
 ## Trigger Transport
 
@@ -58,17 +76,18 @@ EAP value alone is not compatible.
 `utils/block_inventory/set_item.java.ftl`, for 562 shipped templates. The current status counts are
 486 adapted earlier, 26 adapted in a later porting batch and 50 explicitly unsupported.
 
-## Current Verification
+## Verification
 
-- FreeMarker parsed 765 templates and the MCreator YAML engine loaded 54 definitions with zero failures.
+- `tools/check-templates.ps1` parses 765 templates and loads 54 YAML definitions with zero failures.
 - Include resolution, loader API, stray character, menu call, particle accessor and workspace wrapper
   portability checks pass.
-- `buildPlugin` completed with Gradle 9.9.2 and produced an 870-entry archive whose `plugin.json`
-  version is `2026.3-1.1.5.113-beta`.
-- The archive was built successfully. Installation and QA archiving are performed by the delivery step.
-- `workspace/test-cp` contains `CpLibModFeatures.java` and `CpLibModDispenseBehaviors.java`;
-  `compileJava` passes with Gradle 9.9.2 and Java 21 release targeting, confirming the initializer
-  fix, the Fabric API 0.116.18 dependency and the GUI button action fix.
+- `tools/build-plugin.ps1` completes under the forced `official`, `cn` and `ru` network profiles. The
+  `auto` profile exercises the same probe, fallback and cache code path before selecting a profile.
+- The Gradle wrapper resolves 9.9.2 and carries the pinned distribution checksum, 30-second timeout
+  and three retry settings.
+- Maven dependency resolution succeeds for the `cn` and `ru` repository groups.
+- `plugin.json` and `gradle.properties` both report `2026.3-1.1.6.124-beta`, and the build validates
+  that the packaged `plugin.json` version matches `plugin_version`.
 
 ## Known Limitations
 
@@ -93,8 +112,8 @@ EAP value alone is not compatible.
 - Non-vanilla key bind categories need a matching language entry; no category translation key is
   generated.
 - Stairs, slabs, fences, walls, doors, trapdoors, buttons, pressure plates, fence gates, panes,
-  end rods and leaves are checked against their 1.21.1 signatures but are not all present in the
-  compiled test workspace.
+  end rods and leaves are checked against their 1.21.1 signatures but are not all covered by
+  compile checks.
 - NeoForge block hooks without a Fabric equivalent (`canSustainPlant`, `canConnectRedstone`,
   `getEnchantPowerBonus`, `getBeaconColorMultiplier`, `shouldDisplayFluidOverlay`,
   `getBlockPathType`, `canHarvestBlock`) emit marker comments instead of behaviour.
@@ -102,3 +121,8 @@ EAP value alone is not compatible.
   generated.
 - Stack-aware crafting remainders (`damageOnCrafting`) are not available; only the static recipe
   remainder is generated.
+- The generated workspace still downloads its Gradle distribution from the single public wrapper
+  URL. Repository and Loom traffic can fail over to mirrors, but the first wrapper download cannot
+  switch mirrors without pre-seeding the wrapper cache or replacing the wrapper implementation.
+- The `cn` profile keeps the official Fabric Maven repository because no trusted third-party Fabric
+  mirror is available.

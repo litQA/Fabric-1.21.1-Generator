@@ -1,0 +1,33 @@
+// Applies the repositories selected by gradle/network-profile-settings.gradle.
+// The official repositories stay last so a mirror failure can still fall back to the public source.
+def profile = gradle.ext.networkProfile ?: 'official'
+ext.mcreatorNetworkProfile = profile
+
+if (profile == 'cn') {
+    ext.loom_libraries_base = 'https://bmclapi2.bangbang93.com/maven/'
+    ext.loom_resources_base = 'https://bmclapi2.bangbang93.com/assets/'
+    ext.loom_version_manifests = 'https://bmclapi2.bangbang93.com/mc/game/version_manifest.json'
+}
+
+repositories {
+    if (profile == 'cn') {
+        maven {
+            name = 'AliyunCentral'
+            url = 'https://maven.aliyun.com/repository/central'
+        }
+        maven {
+            name = 'TencentCentral'
+            url = 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/'
+        }
+        maven {
+            name = 'HuaweiCentral'
+            url = 'https://repo.huaweicloud.com/repository/maven/'
+        }
+    } else if (profile == 'ru') {
+        maven {
+            name = 'GitVerseCentral'
+            url = 'https://mvn-mirror.gitverse.ru'
+        }
+    }
+    mavenCentral()
+}
