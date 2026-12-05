@@ -74,6 +74,8 @@ base_templates:
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameFeatures.java"
   - template: elementinits/dispensebehaviors.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameDispenseBehaviors.java"
+  - template: elementinits/armorrenderers.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameArmorRenderers.java"
   - template: mixin/BlockItemMixin.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/mixin/BlockItemMixin.java"
   - template: mixin/ResultSlotMixin.java.ftl

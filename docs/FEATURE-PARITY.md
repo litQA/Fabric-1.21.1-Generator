@@ -18,7 +18,7 @@ Reference packs used for the audit:
 | Element definitions | 37 | 37 | Full parity. `keybind` and `specialentity` are added by this release. |
 | Procedure templates | 562 | 484 files | No procedure block is missing. The 26.3 tree is smaller because shared support templates live once under `utils/`; this generator keeps the 1.21.1 layout with root level templates plus `utils/` duplicates. |
 | Trigger templates | 62 | 65 | Three triggers are documented as unsupported: `entity_grief`, `block_multiplace`, `village_siege`. |
-| Parsed templates | 765 | - | `CheckTemplates`: 0 failures. |
+| Parsed templates | 766 | - | `CheckTemplates`: 0 failures. |
 | YAML definitions | 55 | - | `ValidateYaml`: 0 failures. |
 
 The definition files of an imported generator are not merged into the importing generator, so every element type
@@ -152,7 +152,7 @@ newer data driven systems. They are not missing features:
 
 ## Verification
 
-- `tools/check-templates.ps1`: 765 templates parsed, 0 failures.
+- `tools/check-templates.ps1`: 766 templates parsed, 0 failures.
 - YAML validation: 55 definitions loaded, 0 failures.
 - Static checks cover template includes, loader-only APIs, menu calls, particle accessors and generated
   workspace wrapper portability.

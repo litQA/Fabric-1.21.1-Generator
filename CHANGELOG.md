@@ -2,6 +2,12 @@
 
 Version format: `{mcreator_version}-MAJOR.MINOR.PATCH.REVISION[-TYPE]`. The patch number is incremented once per dialogue round and the revision is incremented for every changed source file.
 
+## 2026.3-1.1.10.133-beta
+
+### Fixes
+Fixed 1 bug(s).
+- Armor pieces with custom Java models rendered with the default humanoid armor skeleton and the material texture instead of the configured model parts and texture.
+
 ## 2026.3-1.1.9.130-beta
 
 ### Fixes
