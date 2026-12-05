@@ -16,7 +16,7 @@ This report records the current architecture, the release alignment and the know
 - Workspace: Java 25, Gradle 9.9.2.
 - Plugin project: Java 25, Gradle 9.9.2.
 - Outputted mod: Java 21 bytecode.
-- Plugin version: `2026.3-1.1.3.101`.
+- Plugin version: `2026.3-1.1.4.111-beta`.
 
 MCreator matches plugin support by exact `versionlong` value or by the non-snapshot `majorlong`
 value. The official 2026.3 build therefore needs the explicit `202600348716` entry; the previous
@@ -60,12 +60,12 @@ EAP value alone is not compatible.
 
 ## Current Verification
 
-- FreeMarker parsed 764 templates and the MCreator YAML engine loaded 53 definitions with zero failures.
+- FreeMarker parsed 765 templates and the MCreator YAML engine loaded 54 definitions with zero failures.
 - Include resolution, loader API, stray character, menu call, particle accessor and workspace wrapper
   portability checks pass.
-- `buildPlugin` completed with Gradle 9.9.2 and produced an 868-entry archive whose `plugin.json`
-  version is `2026.3-1.1.3.101`.
-- The archive was installed into MCreator 2026.3 and copied to the QA archive.
+- `buildPlugin` completed with Gradle 9.9.2 and produced an 870-entry archive whose `plugin.json`
+  version is `2026.3-1.1.4.111-beta`.
+- The archive was built successfully. Installation and QA archiving are performed by the delivery step.
 - A regenerated `workspace/test-cp-lite` contains `CpLibModFeatures.java` and
   `CpLibModDispenseBehaviors.java`; `compileJava` passes with Gradle 9.9.2 and Java 21 release
   targeting, confirming the initializer fix and the Fabric API 0.116.18 dependency.
@@ -92,8 +92,6 @@ EAP value alone is not compatible.
 - Shield tools block damage but do not use the vanilla shield blocking pose.
 - Non-vanilla key bind categories need a matching language entry; no category translation key is
   generated.
-- Ore features generated from a block's `generateFeature` setting still need biome placement; the
-  features initializer currently places plant features.
 - Stairs, slabs, fences, walls, doors, trapdoors, buttons, pressure plates, fence gates, panes,
   end rods and leaves are checked against their 1.21.1 signatures but are not all present in the
   compiled test workspace.

@@ -2,6 +2,21 @@
 
 Version format: `{mcreator_version}-MAJOR.MINOR.PATCH.REVISION[-TYPE]`. The patch number is incremented once per dialogue round and the revision is incremented for every changed source file.
 
+## 2026.3-1.1.4.111-beta
+
+### Fixes
+Fixed 10 bug(s).
+- Custom entity type lookups generated invalid code because the Fabric mapping appended `.get()` to an `EntityType` constant.
+- Custom living-entity model layers were not registered, so custom models had no baked layer at render time.
+- Blocks with ore generation enabled did not add their placed feature to biome generation.
+- Sign blocks referenced a wood type initializer that the generator did not create.
+- Item and block container GUIs opened with an empty `SimpleContainer` and could lose their stored contents.
+- Water mobs generated the NeoForge-only `NeoForgeMod.SWIM_SPEED` attribute and failed to compile.
+- Potion immunity referenced the NeoForge-only `NeoForgeMod.POISON_DAMAGE` damage type and failed to compile.
+- Underwater breathing was generated only when another mob tick option was enabled, so the setting was ignored on its own.
+- Player-scoped variables could be read before their stored NBT was loaded into the player cache.
+- Sword items generated a floating-point attack damage value where the sword attribute factory expects an integer.
+
 ## 2026.3-1.1.3.101
 
 ### Changes

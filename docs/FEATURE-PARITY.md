@@ -18,8 +18,8 @@ Reference packs used for the audit:
 | Element definitions | 37 | 37 | Full parity. `keybind` and `specialentity` are added by this release. |
 | Procedure templates | 562 | 484 files | No procedure block is missing. The 26.3 tree is smaller because shared support templates live once under `utils/`; this generator keeps the 1.21.1 layout with root level templates plus `utils/` duplicates. |
 | Trigger templates | 62 | 65 | Three triggers are documented as unsupported: `entity_grief`, `block_multiplace`, `village_siege`. |
-| Parsed templates | 764 | - | `CheckTemplates`: 0 failures. |
-| YAML definitions | 53 | - | `ValidateYaml`: 0 failures. |
+| Parsed templates | 765 | - | `CheckTemplates`: 0 failures. |
+| YAML definitions | 54 | - | `ValidateYaml`: 0 failures. |
 
 The definition files of an imported generator are not merged into the importing generator, so every element type
 that should appear in the workspace must be shipped locally. This is why the element definition list is the first
@@ -64,7 +64,7 @@ the spawn placement test during chunk generation, because light data is not avai
 now uses `includeByKey(...)` for biome keys and `tag(...)` for biome tags, matching the feature template. This
 fixes a compile failure for plants that restrict their generation biomes.
 
-Feature initializers are now generated for every workspace through `common.features.yaml`. Previously the
+Feature initializers are now generated for every workspace through the generator's `base_templates`. Previously the
 `elementinits/features.java.ftl` template was declared only by `feature.definition.yaml`, so a workspace that
 contained only a plant with `generateFeature` received the configured and placed feature JSON files but no
 `XModFeatures` class and no `BiomeModifications.addFeature` call. Such plants generated no world feature at all.
