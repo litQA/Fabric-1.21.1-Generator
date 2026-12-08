@@ -2,6 +2,11 @@
 
 Version format: `{mcreator_version}-MAJOR.MINOR.PATCH.REVISION[-TYPE]`. The patch number is incremented once per dialogue round and the revision is incremented for every changed source file.
 
+## 2026.3-1.1.11.134-beta
+
+### Changes
+- The plugin now supports all stable MCreator 2026.3 patch releases through the major-version compatibility entry.
+
 ## 2026.3-1.1.10.133-beta
 
 ### Fixes

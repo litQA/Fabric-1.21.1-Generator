@@ -8,19 +8,19 @@ This report records the current architecture, the release alignment and the know
 
 ## Release Alignment
 
-- MCreator: 2026.3.48716 (`supportedversions` includes `202600348716`; the development sentinel
-  `202600399999` is kept).
+- MCreator: 2026.3 stable (`supportedversions` uses the major token `2026003`, covering all stable
+  2026.3.x patch releases).
 - Minecraft: 1.21.1.
 - Fabric Loader: 0.20.1.
 - Fabric API: 0.116.18+1.21.1.
 - Workspace: Java 25, Gradle 9.9.2.
 - Plugin project: Java 25, Gradle 9.9.2.
 - Outputted mod: Java 21 bytecode.
-- Plugin version: `2026.3-1.1.10.133-beta`.
+- Plugin version: `2026.3-1.1.11.134-beta`.
 
 MCreator matches plugin support by exact `versionlong` value or by the non-snapshot `majorlong`
-value. The official 2026.3 build therefore needs the explicit `202600348716` entry; the previous
-EAP value alone is not compatible.
+value. The plugin declares `2026003`, the major token for MCreator 2026.3, so every stable 2026.3.x
+patch release is accepted. EAP snapshots still require an exact `versionlong` entry.
 
 ## Architecture
 
@@ -86,7 +86,7 @@ EAP value alone is not compatible.
 - The Gradle wrapper resolves 9.9.2 and carries the pinned distribution checksum, 30-second timeout
   and three retry settings.
 - Maven dependency resolution succeeds for the `cn` and `ru` repository groups.
-- `plugin.json` and `gradle.properties` both report `2026.3-1.1.10.133-beta`, and the build validates
+- `plugin.json` and `gradle.properties` both report `2026.3-1.1.11.134-beta`, and the build validates
   that the packaged `plugin.json` version matches `plugin_version`.
 
 ## Known Limitations
