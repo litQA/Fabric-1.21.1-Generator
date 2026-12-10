@@ -1,6 +1,8 @@
 param(
     [ValidateSet('auto', 'official', 'cn', 'ru')]
-    [string]$NetworkProfile = 'auto'
+    [string]$NetworkProfile = 'auto',
+    [switch]$NewDelivery,
+    [int64]$Revision = 0
 )
 
 # Builds the generator plugin archive through the Gradle project in the plugin workspace.
@@ -14,6 +16,58 @@ $workspaceRoot = Split-Path -Parent $pluginRoot
 $archiveName = 'generator-fabric-1.21.1.zip'
 $output = Join-Path $pluginRoot 'build'
 $archive = Join-Path $output $archiveName
+$gradleProperties = Join-Path $pluginRoot 'gradle.properties'
+$pluginJson = Join-Path $pluginRoot 'plugin.json'
+$buildNumberFile = Join-Path $pluginRoot 'build-number.txt'
+
+$versionLine = Select-String -LiteralPath $gradleProperties -Pattern '^plugin_version=' | Select-Object -First 1
+if ($null -eq $versionLine) {
+    throw "plugin_version is missing from $gradleProperties"
+}
+$currentVersion = $versionLine.Line.Substring('plugin_version='.Length).Trim()
+$versionPattern = '^(?<mcreator>\d{4}\.\d+)-(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)\.(?<revision>\d+)(?<suffix>-[A-Za-z0-9.-]+)?$'
+$versionMatch = [regex]::Match($currentVersion, $versionPattern)
+if (-not $versionMatch.Success) {
+    throw "Unsupported plugin_version format: $currentVersion"
+}
+
+$currentRevisionValue = [int64]$versionMatch.Groups['revision'].Value
+$nextRevisionValue = if ($Revision -gt 0) { $Revision } else { $currentRevisionValue }
+$nextPatchValue = [int]$versionMatch.Groups['patch'].Value
+if ($NewDelivery) {
+    $nextPatchValue++
+}
+$nextVersion = '{0}-{1}.{2}.{3}.{4}{5}' -f `
+    $versionMatch.Groups['mcreator'].Value,
+    $versionMatch.Groups['major'].Value,
+    $versionMatch.Groups['minor'].Value,
+    $nextPatchValue,
+    $nextRevisionValue,
+    $versionMatch.Groups['suffix'].Value
+
+$updatedProperties = foreach ($line in (Get-Content -LiteralPath $gradleProperties)) {
+    if ($line -match '^plugin_version=') {
+        "plugin_version=$nextVersion"
+    }
+    else {
+        $line
+    }
+}
+Set-Content -LiteralPath $gradleProperties -Value $updatedProperties -Encoding ascii
+
+$pluginJsonContent = Get-Content -LiteralPath $pluginJson -Raw
+$pluginJsonContent = [regex]::Replace(
+    $pluginJsonContent,
+    '("version"\s*:\s*")[^"]+(")',
+    ('${1}' + $nextVersion + '${2}')
+)
+Set-Content -LiteralPath $pluginJson -Value $pluginJsonContent -Encoding ascii -NoNewline
+Set-Content -LiteralPath $buildNumberFile -Value $nextRevisionValue -Encoding ascii
+
+Write-Host "Plugin version: $nextVersion"
+if ($NewDelivery) {
+    Write-Host "Delivery patch bumped to $nextPatchValue"
+}
 $gradleVersion = '9.9.2'
 $gradleSha256 = '971FCD7150CA4BA04852C0B2CA0D2D0AB9468E14B03473EAB19528809914C76B'
 $gradleUrls = @(
@@ -58,6 +112,12 @@ function Resolve-MCreatorRoot {
     }
 
     $candidate = Join-Path $workspaceRoot 'apps\MCreator20263'
+    if (Test-Path (Join-Path $candidate 'mcreator.exe')) { return (Resolve-Path $candidate).Path }
+
+    $candidate = Join-Path $workspaceRoot '0.APPS\MCreator20263'
+    if (Test-Path (Join-Path $candidate 'mcreator.exe')) { return (Resolve-Path $candidate).Path }
+
+    $candidate = Join-Path (Split-Path -Parent $workspaceRoot) '0.APPS\MCreator20263'
     if (Test-Path (Join-Path $candidate 'mcreator.exe')) { return (Resolve-Path $candidate).Path }
 
     throw 'MCreator installation not found. Set MCREATOR_HOME or pass -Pmcreator_path=<path> to Gradle.'

@@ -1,6 +1,11 @@
 # Changelog
 
-Version format: `{mcreator_version}-MAJOR.MINOR.PATCH.REVISION[-TYPE]`. The patch number is incremented once per dialogue round and the revision is incremented for every changed source file.
+Version format: `{mcreator_version}-MAJOR.MINOR.PATCH.REVISION[-TYPE]`. The patch number is incremented once per delivery round. The revision is the cumulative number of non-Markdown file changes since the first commit, counted per commit with `git log --numstat` and de-duplicated by path within each commit. It is not a build counter.
+
+## 2026.3-1.1.11.1751-beta
+
+### Changes
+- Corrected the revision number to the exact cumulative count of non-Markdown files changed since the first commit (`git log --numstat`, unique paths per commit).
 
 ## 2026.3-1.1.11.134-beta
 
