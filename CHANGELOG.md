@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.3-1.1.11.1751-beta
+
+### Changes
+- Network profile values `mcreatorMavenMirror` and `networkProfile` now take precedence over the matching environment variables.
+- Profile names accept `public`, `china`, `russia` and `mirrors` as aliases; unknown values fail the build with the accepted values listed.
+- Repository probing now reads at most 256 bytes per endpoint and treats an HTML interception page as an unavailable endpoint.
+- The network profile is resolved once in the settings script and shared with the project script, which only orders repositories.
+- The profile cache moved to `caches/generator-fabric-1.21.1/network-profile.properties`.
+- Generated workspaces document the network profile overrides at the top of `gradle.properties`.
+
 ## 2026.3-1.1.11.134-beta
 
 ### Changes
