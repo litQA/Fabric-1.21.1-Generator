@@ -127,8 +127,9 @@ These items are feasible but need a mixin, an access widener entry or additional
 - **Data driven item models and equipment assets.** The 1.21.2+ equipment asset system, the 1.21.4+ item model
   definitions and the 1.21.11 trim palettes are client resource formats that do not exist in 1.21.1. Their
   templates are version bound and are not ported.
-- **Custom armor rendering.** Extra armor layers, glow, translucency and custom armor models need a custom armor
-  renderer and are not generated; armor always uses the vanilla humanoid model.
+- **Custom armor rendering.** Custom armor models are generated through Fabric `ArmorRenderer`, including
+  model-layer registration and per-part textures. Extra armor layers, glow, translucency and piglin neutral
+  behaviour are not generated.
 - **OBJ and custom item models.** NeoForge model loaders have no Fabric counterpart in 1.21.1.
 - **Dynamic fluid buckets.** Without the NeoForge `fluid_container` model loader, buckets fall back to the
   vanilla bucket icon.

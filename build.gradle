@@ -3,9 +3,9 @@ plugins {
 }
 
 group = 'net.mcreator.plugin'
-version = project.property('plugin_version')
+version = project.property('pluginVersion')
 
-def mcreatorPath = project.findProperty('mcreator_path') ?: System.getenv('MCREATOR_PATH') ?: '../apps/MCreator20263'
+def mcreatorPath = project.findProperty('mcreator_path') ?: System.getenv('MCREATOR_PATH') ?: '../../0.APPS/MCreator20263'
 if (mcreatorPath == null || mcreatorPath.toString().trim().isEmpty()) {
     throw new GradleException('mcreator_path is not set. Set it in gradle.properties, pass -Pmcreator_path=<path> or define MCREATOR_PATH.')
 }
@@ -14,12 +14,12 @@ if (!mcreatorLib.isDirectory()) {
     throw new GradleException("MCreator lib directory not found: ${mcreatorLib}")
 }
 
-
-// The version has a single source: plugin_version in gradle.properties. plugin.json must match it.
+// The version has a single source: pluginVersion in gradle.properties. plugin.json keeps the
+// placeholder and the archive build substitutes the value, so no literal version is ever committed.
 def pluginJsonFile = file('plugin.json')
-def pluginJsonVersion = new groovy.json.JsonSlurper().parseText(pluginJsonFile.text).info.version
-if (pluginJsonVersion != project.property('plugin_version').toString()) {
-    throw new GradleException("plugin.json version (${pluginJsonVersion}) does not match plugin_version (${project.property('plugin_version')}).")
+def pluginJsonVersion = new groovy.json.JsonSlurper().parseText(pluginJsonFile.text).info.version.toString()
+if (pluginJsonVersion != '${pluginVersion}') {
+    throw new GradleException('plugin.json must keep the placeholder value for info.version, found: ' + pluginJsonVersion)
 }
 
 apply from: 'gradle/network-profile.gradle'
@@ -45,7 +45,9 @@ tasks.register('buildPlugin', Zip) {
     description = 'Packages the generator plugin archive expected by MCreator.'
     archiveFileName = 'generator-fabric-1.21.1.zip'
     destinationDirectory = layout.buildDirectory.dir('dist')
-    from('plugin.json')
+    from('plugin.json') {
+        expand(pluginVersion: project.version.toString())
+    }
     from('LICENSE')
     from('src/main/resources') {
         include 'fabric-1.21.1/**'

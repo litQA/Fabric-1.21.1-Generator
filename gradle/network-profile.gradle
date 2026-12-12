@@ -1,6 +1,11 @@
 // Applies the repositories selected by gradle/network-profile-settings.gradle.
-// The official repositories stay last so a mirror failure can still fall back to the public source.
+// The decision itself is never repeated here: this file only orders repositories for the project.
+// Official loader repositories come first so a generic mirror is never asked for a loader artifact
+// it cannot serve, and the public Maven Central source stays last as the fallback.
+//
+// This file and its workspacebase copy stay textually identical, so no GString interpolation is used.
 def profile = gradle.ext.networkProfile ?: 'official'
+def profileSource = gradle.ext.networkProfileSource ?: 'forced'
 ext.mcreatorNetworkProfile = profile
 
 if (profile == 'cn') {
@@ -10,6 +15,14 @@ if (profile == 'cn') {
 }
 
 repositories {
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    maven {
+        name = 'MinecraftLibraries'
+        url = 'https://libraries.minecraft.net/'
+    }
     if (profile == 'cn') {
         maven {
             name = 'AliyunCentral'
